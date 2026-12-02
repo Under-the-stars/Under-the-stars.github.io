@@ -5,6 +5,8 @@ import LightsOut from './components/LightsOut.jsx'
 import CarBuild from './components/CarBuild.jsx'
 import Citation from './components/Citation.jsx'
 import Benchmark from './components/Benchmark.jsx'
+import Flow from './components/Flow.jsx'
+import DataTable from './components/DataTable.jsx'
 import {
   profile,
   hero,
@@ -213,25 +215,70 @@ export default function App() {
 
             <h4 className="minor">The five agents</h4>
             <p className="intro">{benchmarkProject.agentsIntro}</p>
+            <Flow
+              steps={benchmarkProject.flow}
+              caption={benchmarkProject.flowCaption}
+            />
             <Pipeline
               steps={benchmarkProject.agents}
               name="agents"
               label="Agents in order"
             />
+            <h4 className="minor">What the Reviewer checks</h4>
+            <ul className="plain-list">
+              {benchmarkProject.reviewerChecks.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+
+            <h4 className="minor">Why I redid it</h4>
+            <p className="intro">{benchmarkProject.fixNote}</p>
 
             <h4 className="minor">Head to head</h4>
             <p className="intro">{benchmarkProject.datasetsNote}</p>
             <Benchmark data={benchmark} />
+            <DataTable
+              title="Full results table"
+              note="MCC on the held-out test set, mean over seeds. Single agent and graph without a Reviewer use the same models on the same data, so they score the same."
+              head={['Dataset', 'Labels flipped', ...benchmark.systems.map((s) => s.short)]}
+              rows={benchmark.datasets.flatMap((d, i) =>
+                Object.values(benchmark.scenarios).map((sc) => [
+                  d,
+                  sc.label,
+                  ...benchmark.systems.map((s) =>
+                    sc.values[s.id][i].toFixed(benchmark.digits),
+                  ),
+                ]),
+              )}
+            />
+            <DataTable {...benchmarkProject.f1Table} />
 
             <h4 className="minor">What I found</h4>
+            <p className="intro">{benchmarkProject.findingsIntro}</p>
             <ul className="plain-list">
               {benchmarkProject.findings.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+
+            <DataTable {...benchmarkProject.detectionTable} />
+            <DataTable {...benchmarkProject.leakTable} />
+
+            <h4 className="minor">{benchmarkProject.limitsTitle}</h4>
+            <ul className="plain-list">
+              {benchmarkProject.limits.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
             <Tags items={benchmarkProject.tags} label="Tools used" />
             <p className="paper-link">
               <a href={benchmarkProject.repo}>See the code on GitHub</a>
+              {' · '}
+              {benchmarkProject.blogHref ? (
+                <a href={benchmarkProject.blogHref}>Read the blog post</a>
+              ) : (
+                <span className="muted">Blog post coming soon</span>
+              )}
             </p>
           </div>
 

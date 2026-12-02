@@ -22,7 +22,7 @@ Almost everything you see lives in `src/data.js`:
 - `experience`: your jobs. Add a `role` or `when` to any entry to show a title or dates.
 - `paper`: the published paper and its citation.
 - `project`, `pipelineSteps`, `methods`: the Causify study.
-- `benchmarkProject` and `benchmark`: the agent benchmark, its five agents, and the F1 scores behind the chart.
+- `benchmarkProject` and `benchmark`: the agent benchmark, its five agents, and the MCC scores behind the chart.
 - `forecastingProject`: the Transformer forecasting project.
 - `dag`: the causal diagram. The nodes there are illustrative. Replace them with the team's final diagram, then set `illustrative` to `false` to remove the draft note.
 - `fun` and `carBuild`: the "Off the clock" section. Add favorite shows or teams to the `favorites` lists, and flip `done` to `true` as you hit each car-build stage.
