@@ -1,24 +1,23 @@
 import { useState } from 'react'
 
-const fmt = (v) => `${v.toFixed(2)}%`
-
-function gap(lang, single) {
-  const d = lang - single
-  if (Math.abs(d) < 0.005) return 'Tied with the single agent'
-  return `${d > 0 ? '+' : ''}${d.toFixed(1)} points vs the single agent`
+function gap(to, from, label, digits) {
+  const d = to - from
+  if (Math.abs(d) < 0.0005) return `Tied with ${label}`
+  return `${d > 0 ? '+' : ''}${d.toFixed(digits)} ${'MCC'} vs ${label}`
 }
 
 export default function Benchmark({ data }) {
   const keys = Object.keys(data.scenarios)
   const [key, setKey] = useState(keys[0])
   const [table, setTable] = useState(false)
+  const fmt = (v) => v.toFixed(data.digits)
   const sc = data.scenarios[key]
   const systems = data.systems.filter((s) => sc.values[s.id])
 
   return (
     <div className="bench">
       <div className="bench-top">
-        <div className="bench-tabs" role="tablist" aria-label="Data condition">
+        <div className="bench-tabs" role="tablist" aria-label="Label noise">
           {keys.map((k) => (
             <button
               key={k}
@@ -61,7 +60,7 @@ export default function Benchmark({ data }) {
         <div className="bench-table-wrap">
           <table className="bench-table">
             <caption className="sr-only">
-              F1 score by dataset and system, {sc.label.toLowerCase()}
+              MCC by dataset and system, {sc.label.toLowerCase()}
             </caption>
             <thead>
               <tr>
@@ -97,14 +96,14 @@ export default function Benchmark({ data }) {
                     className="bench-row"
                     key={s.id}
                     role="img"
-                    aria-label={`${d}, ${s.short}: ${fmt(v)} F1`}
-                    title={`${s.name} on ${d}: ${fmt(v)} F1`}
+                    aria-label={`${d}, ${s.short}: ${fmt(v)} ${data.metric}`}
+                    title={`${s.name} on ${d}: ${fmt(v)} ${data.metric}`}
                   >
                     <span className="bench-name">{s.short}</span>
                     <span className="bench-track">
                       <span
                         className="bench-bar"
-                        style={{ width: `${v}%`, background: `var(${s.color})` }}
+                        style={{ width: `${v * 100}%`, background: `var(${s.color})` }}
                       />
                     </span>
                     <span className="bench-val">{fmt(v)}</span>
@@ -112,7 +111,7 @@ export default function Benchmark({ data }) {
                 )
               })}
               <p className="bench-gap">
-                {gap(sc.values.langgraph[i], sc.values.single[i])}
+                {gap(sc.values[data.compare.to][i], sc.values[data.compare.from][i], data.compare.label, data.digits)}
               </p>
             </div>
           ))}

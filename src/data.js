@@ -6,6 +6,10 @@ const email = 'shobhs.gupta.02@gmail.com'
 export const profile = {
   name: 'Shobha Gupta',
   degree: 'MS in Data Science, University of Maryland',
+  // Put your photo in the `public` folder (for example public/photo.jpg), then set
+  // photo: 'photo.jpg'. While this is empty the page shows no photo.
+  photo: '',
+  photoAlt: 'Shobha Gupta',
   email,
   links: {
     github: 'https://github.com/Under-the-stars',
@@ -19,7 +23,7 @@ export const hero = {
   subline:
     'Mine retry before they complain, which is more than I can say for most of us.',
   intro:
-    'Junior AI Engineer at Momenttext, researcher at Causify, and owner of an MS in Data Science from the University of Maryland.',
+    'Junior AI Engineer at Momenttext, researcher on Prof. Saggese’s team at the University of Maryland, and owner of an MS in Data Science from UMD.',
 }
 
 export const about = [
@@ -31,10 +35,14 @@ export const about = [
 export const toolkit = [
   'Python',
   'SQL',
+  'R',
   'LangGraph',
   'LangChain',
+  'CrewAI',
   'RAG',
   'PyTorch',
+  'scikit-learn',
+  'FastAPI',
   'Docker',
 ]
 
@@ -48,42 +56,55 @@ export const experience = {
     {
       org: 'Momenttext',
       role: 'Junior AI Engineer',
+      when: 'Jan 2026 to present',
       quip: 'Seven agents, one pipeline, zero tolerance for silent failures.',
       points: [
-        'Built a seven-agent LangGraph pipeline that turns messy, multilingual meeting transcripts into clean, structured reports.',
-        'Cut manual documentation effort by 80 to 90%.',
-        'Checks every step against a strict schema, so bad outputs get sent back instead of sneaking through.',
+        'Built a production LangGraph workflow that turns multilingual meeting transcripts into structured Google Sheets reports. It cut manual documentation effort by 80 to 90% and raised action-item completeness by 40% over manual notes.',
+        'Added schema validation with exponential-backoff retries and code checks at every stage. That cut hallucinated or incomplete extractions by about 90%, checked against the raw transcripts.',
+        'Built an in-house agent orchestration framework (FastAPI, React, SQLite task queue) where a CEO agent hands work to a CTO executor agent.',
       ],
     },
     {
-      org: 'Causify',
-      role: 'Researcher',
-      when: 'Aug 2026 to present',
-      quip: 'Asking whether founder age drives startup success, with causal inference instead of vibes.',
+      org: 'University of Maryland research team',
+      role: 'Researcher, advised by Prof. Giacinto Paolo Saggese',
+      when: 'Feb 2026 to present',
+      quip: 'Two projects: who notices broken data, and whether founder age drives startup success.',
       points: [
-        'Designed the causal diagram that separates confounders from mediators, and planned the matching and sensitivity checks.',
-        'Built the data pipeline behind the study, from raw company data to founder-level records.',
-        'Delivered the dataset through reviewed pull requests, with a README and a data-generation writeup.',
+        'Benchmarked a reviewer agent for data science pipelines, then rebuilt the whole evaluation after finding my first comparison was not fair.',
+        'Assembled a dataset of about 2,050 founders from Crunchbase, Y Combinator and LinkedIn for a causal study of age and startup success.',
+        'Writing up both: a blog post on the benchmark, and a paper on the founder study.',
       ],
     },
   ],
   before: [
     {
-      org: 'Square Yards',
-      quip: 'Five million rows walk into a database, and every one has opinions about formatting.',
-      points: ['Wrangled 5M+ real estate records.'],
-    },
-    {
-      org: 'Gxpress',
+      org: 'Gxpress Solutions',
+      role: 'Data analyst intern',
+      when: 'Jun to Aug 2025',
       quip: 'Forecasting is just guessing with better manners.',
-      points: ['Built forecasting models and dashboards.'],
+      points: [
+        'Analyzed cross-border logistics and Amazon FBA data to find bottlenecks, improving on-time delivery by about 14%.',
+        'Built demand forecasting models that cut forecast error by about 20% and kept more stock available.',
+      ],
     },
     {
       org: 'University of Maryland',
       role: 'Graduate teaching assistant',
+      when: 'Sep 2024 to May 2026',
       quip: 'Taught statistics on purpose.',
       points: [
-        'TA for Statistics for Information Science, while earning my MS in Data Science.',
+        'Designed 100+ lab exercises on hypothesis testing, probability distributions and regression.',
+        'Automated assessment with R/exams, cutting grading effort by about 40%.',
+      ],
+    },
+    {
+      org: 'Square Yards',
+      role: 'Data scientist',
+      when: 'Jun 2023 to Jul 2024',
+      quip: 'Five million rows walk into a database, and every one has opinions about formatting.',
+      points: [
+        'Stabilized preprocessing pipelines for 5M+ multilingual real estate records, lifting dataset completeness by about 30% and cutting manual effort by about 50%.',
+        'Designed regex-driven extraction across Marathi, Hindi and English listings, improving key-field accuracy by 25 to 40%.',
       ],
     },
   ],
@@ -117,8 +138,8 @@ export const paper = {
 export const project = {
   question: 'Does founder age drive startup success?',
   summary:
-    'A causal inference study with a faculty advisor and the research team at Causify. I worked on the causal design and built the founder-level dataset the team analyzes.',
-  period: 'Aug 2026 to present',
+    'A causal inference study with Prof. Saggese and the research team at the University of Maryland. I designed the causal diagram and built the founder-level dataset the team analyzes.',
+  period: 'Feb 2026 to present',
   place: 'Remote',
   tags: [
     'Causal inference',
@@ -129,7 +150,13 @@ export const project = {
     'Data pipelines',
     'PhantomBuster',
     'GitHub pull requests',
+    'Regression',
   ],
+}
+
+export const projectResult = {
+  title: 'Where the analysis stands',
+  text: 'The dataset now covers about 2,050 founders. Among the 943 analyzed so far with known outcomes, the odds of success rise about 1.5 times per decade of age below 40 (95% confidence interval 1.11 to 2.04). That is an association, not yet a causal effect. The matching and sensitivity checks come next, and a paper is in preparation.',
 }
 
 // Steps of the data pipeline. Numbers come from the project writeup.
@@ -267,6 +294,11 @@ export const roles = {
 
 export const methods = [
   {
+    title: 'Regression on founder age',
+    status: 'First pass done',
+    text: 'Models the odds of startup success as founder age changes. It shows an association, and it is where the numbers above come from.',
+  },
+  {
     title: 'Propensity score matching',
     status: 'Planned',
     text: 'Pairs up companies that look alike on the confounders we measured but differ in founder age. Comparing those pairs is a fairer test than comparing everyone.',
@@ -311,95 +343,189 @@ export const carBuild = [
 // Research projects from GitHub. Numbers come from the project README.
 export const researchIndex = [
   { href: '#paper', label: 'Published paper' },
-  { href: '#causify', label: 'Founder age study' },
+  { href: '#founder-age', label: 'Founder age study' },
   { href: '#benchmark', label: 'Agent benchmark' },
   { href: '#forecasting', label: 'Transformer forecasting' },
 ]
 
 export const benchmarkProject = {
-  title: 'Do agents that check each other’s work beat one-shot AI?',
-  tag: 'Course project, DATA605, University of Maryland, Spring 2026',
+  title: 'Does a reviewer agent make data science AI more reliable?',
+  tag: 'Research with Prof. Saggese, University of Maryland, 2026',
   repo: 'https://github.com/Under-the-stars/Benchmarking-in-Agentic-Reasoning-for-Data-Science-',
   blurb:
-    'I built a five-agent data science system in LangGraph and pitted it against a single-agent assistant and AutoML. First on clean data, then on data I deliberately broke.',
+    'A LangGraph pipeline with a built-in reviewer, tested against a one-pass pipeline and AutoGluon, first on clean data and then on data I damaged on purpose. My early numbers made LangGraph look like the winner. When I looked closer, the test was not fair, so I rebuilt it and reran everything.',
   questions: [
-    'Does a cycle of specialized agents make fewer hallucinations and logic errors than a single agent?',
-    'Does a reviewer node produce more reliable results than one-shot generation?',
-    'How do the different setups recover from corrupted or ambiguous data?',
+    'Does a multi-agent pipeline with a Reviewer give more reliable results than a single-pass pipeline and AutoGluon?',
+    'Does that hold when the data is corrupted: flipped labels, impossible values, a leaked feature?',
   ],
   agentsIntro:
-    'Five agents pass the work along, and the fourth one is allowed to say no. Click through them.',
+    'Five agents pass the work along, and the fourth one is allowed to say no. By default, rules route the graph, and the LLM only writes the plan note and the summary. Click through them.',
   agents: [
     {
       id: 'planner',
       title: 'Planner',
-      text: 'Reads the schema, decides what kind of problem this is, and lists what could go wrong. Runs on Llama 3.2.',
+      text: 'Reads the schema, decides what kind of problem this is, and lists what could go wrong.',
     },
     {
       id: 'eda',
       title: 'EDA Analyst',
-      text: 'Cleans the data, handles missing values, and hunts for outliers.',
+      text: 'Fills in missing values using training rows only, then applies any fixes the Reviewer asks for, like dropping a row or a column.',
     },
     {
       id: 'architect',
       title: 'ML Architect',
-      text: 'Trains Random Forest, Logistic Regression, and Gradient Boosting models and keeps the best one by F1.',
+      text: 'Trains three standard models, picks the best one by cross-validated MCC on training data only, and scores it on the held-out test set.',
     },
     {
       id: 'reviewer',
       title: 'Quality Reviewer',
-      text: 'The one who says no. It checks recall, uses SHAP to look for target leakage, and flags impossible values. A single feature carrying more than 95% of the SHAP importance counts as leakage. If something is off, the work goes back to the ML Architect or the EDA Analyst. If not, it moves on.',
+      text: 'The one who says no. It drops impossible values, flags a leaked feature, flags rows that look mislabeled, and retries when the model just says yes to everyone. It can send the work back up to three times.',
     },
     {
       id: 'writer',
       title: 'Report Writer',
-      text: 'Writes the final report, including the mistakes that got caught and how they were fixed.',
+      text: 'Records the plan, what was fixed, the metrics and the full log.',
     },
   ],
+  flow: [
+    { id: 'planner', label: 'Planner' },
+    { id: 'eda', label: 'EDA Analyst' },
+    { id: 'architect', label: 'ML Architect' },
+    { id: 'reviewer', label: 'Quality Reviewer' },
+    { id: 'writer', label: 'Report Writer' },
+  ],
+  flowCaption:
+    'The Reviewer can pass the work on or send it back, up to three times. Send it to the EDA Analyst to drop bad rows or a leaky column. Send it to the ML Architect to retry the model. If a retry changes nothing, the graph stops and says so instead of looping.',
+  reviewerChecks: [
+    'Impossible values, such as a negative fare or an age of -9999. The limits are written by hand for each dataset.',
+    'A leaked feature: one column that nearly gives away the answer, or a high score that collapses when it is removed.',
+    'Rows that look mislabeled. Removed only if a nested cross-validation test shows that removing them helps.',
+    'A degenerate model that says yes to almost everyone. Retried with class weights, a tuned threshold or another model.',
+  ],
+  fixNote:
+    'The first round compared systems that were not playing the same game. Each had its own split and its own models, the data damage was not seeded, the Heart Disease test set had only 61 rows, and I chose models by F1 on it. F1 gives a good score to a model that just answers yes every time. The rebuilt benchmark gives every system the same split, the same corrupted training data and the same clean test set, picks models using training data only, and averages over 10 random splits per dataset.',
   datasetsNote:
-    'Three datasets: Heart Disease (303 patients), NYC Yellow Taxi (sampled to 50K trips), and Amazon Beauty Reviews (sampled to 50K reviews).',
+    'Three datasets: Heart Disease (303 patients), NYC Taxi tips (5,000 rides) and Amazon Beauty reviews (5,000 reviews). Training labels were flipped at 0, 5, 15 or 30%, with 2 to 5% impossible values added at the damaged levels. Scores are MCC on a clean test set (0 is guessing, 1 is perfect), averaged over 10 splits.',
+  findingsIntro:
+    'In one line: the Reviewer does not make the models more accurate, but it catches broken data that the other systems pass along.',
   findings: [
-    'On clean data, LangGraph matched or beat both baselines on every dataset.',
-    'On broken data, it lost less. With 15% of labels flipped and 5% impossible values added, it stayed ahead of the single agent on all three datasets. My read: the Quality Reviewer catches errors before the report gets written.',
-    'Leakage is sneaky. On NYC Taxi, payment_type gave away the tipping answer, and taking it out dropped performance sharply.',
-    'SHAP showed what the models leaned on, from heart rate and chest pain type on Heart Disease to title length on Amazon reviews.',
+    'Accuracy is a tie on Heart Disease and Amazon, since the gaps sit inside the split-to-split noise of about 0.1 MCC on Heart. On NYC Taxi the single pass leads, and the Reviewer costs a little there.',
+    'The Reviewer found every impossible value I planted. On clean data it never dropped a feature in 30 runs, so it did not raise false alarms.',
+    'It caught a planted leak. The single pass, the plain graph and AutoGluon all reported a perfect MCC of 1.00. The Reviewer flagged the column in 10 of 10 runs and reported the honest 0.65.',
+    'It also caught a natural leak. In NYC Taxi, payment_type gives away the tip, because cash tips are not recorded. Every other system scored about 0.91. The rebuilt Reviewer dropped the column in 10 of 10 splits and reported 0.106.',
+    'It missed a weaker one. Total fare includes the tip, and every system scored about 0.75. The Reviewer only fires when one column alone gets close to a perfect score, so it dropped nothing.',
+    'On NYC Taxi the Reviewer scores lower on MCC but higher on balanced accuracy (0.562 against 0.531), because its retry swaps in a more balanced model. That is a trade-off, not a win.',
+    'It is better at spotting bad labels than fixing them. On Amazon, about 60% of the rows it flagged were truly mislabeled, and it found about 54% of the planted ones. Removing them still never improved the score.',
+    'A small local model (llama3.2) picked the retry strategy 29 times in a test. Every time it chose the same strategy the rules would have, and the score was identical.',
+    'I did not tune the Reviewer to look good. Six versions of its settings, tested on Heart Disease, were all at or below the single pass, and every one still caught the planted leak.',
+    'My own test for removing rows fooled me at first. The detector had already seen the validation rows, so cleaning looked helpful when it was not. Running the detection inside every cross-validation fold fixed it.',
+  ],
+  f1Table: {
+    title: 'Why I switched from F1 to MCC',
+    note: 'About 80% of NYC Taxi rides are tipped, so a model that always answers “tipped” looks strong by F1. MCC gives it zero.',
+    head: ['NYC Taxi', 'F1', 'MCC'],
+    rows: [
+      ['Always answers “tipped”', '0.889', '0.000'],
+      ['Best real model', '0.895', '0.221'],
+    ],
+  },
+  heartTable: {
+    title: 'Heart Disease, by Reviewer version',
+    note: 'My first Reviewer deleted rows it thought were mislabeled, and with about 240 training rows it threw away good data. The rebuilt one removes rows only if a leak-free test shows it helps. That recovers much of the loss, but it still does not beat the single pass.',
+    head: ['Labels flipped', 'Single pass', 'First Reviewer', 'Rebuilt Reviewer'],
+    rows: [
+      ['0%', '0.646', '0.638', '0.650'],
+      ['15%', '0.651', '0.562', '0.628'],
+      ['30%', '0.504', '0.443', '0.466'],
+    ],
+  },
+  leakTable: {
+    title: 'The planted leak test',
+    note: 'A near-copy of the label was added as a feature on Heart Disease.',
+    head: ['System', 'Reported MCC'],
+    rows: [
+      ['AutoGluon', '1.000 (fooled)'],
+      ['Single pass', '1.000 (fooled)'],
+      ['Graph, no Reviewer', '1.000 (fooled)'],
+      ['Graph + Reviewer', 'About 0.65 (honest), leak flagged in 10 of 10 runs'],
+    ],
+  },
+  naturalLeakTable: {
+    title: 'Leaks that were already in the data',
+    note: 'NYC Taxi, 10 splits each. I kept the leaky column in on purpose.',
+    head: ['Leaky column', 'Other systems', 'Rebuilt Reviewer'],
+    rows: [
+      ['payment_type (cash tips are not recorded)', 'About 0.91', 'Dropped it in 10 of 10 splits, reported 0.106'],
+      ['Total fare (includes the tip)', 'About 0.75', 'Missed it, dropped it in 0 of 10 splits'],
+    ],
+  },
+  limitsTitle: 'What this does not show',
+  limits: [
+    'Each dataset used 10 random splits, and Amazon and Taxi were 5,000-row samples, so small differences are not reliable.',
+    'The main table uses AutoGluon’s medium preset, set to optimize MCC. A smaller check with its best-quality preset did not change the picture.',
+    'The language model was one small local model, llama3.2.',
+    'The planted leak is easy to spot, both natural leaks come from one dataset, and the Reviewer missed the weaker one.',
+    'The impossible-value limits are written by hand for each dataset.',
   ],
   tags: [
     'LangGraph',
-    'Llama 3.2',
     'Ollama',
-    'SHAP',
     'AutoGluon',
-    'Random Forest',
-    'Gradient Boosting',
+    'scikit-learn',
+    'MCC',
     'Docker',
   ],
+  // Paste the published blog URL between the quotes. While it is empty the page shows "coming soon".
+  blogHref: '',
+  blogTitle: 'We Broke Our Data on Purpose. Here’s Who Noticed.',
 }
 
-// F1 scores in percent, in the same order as `datasets`.
+// MCC on a clean test set, mean over 10 splits, in the same order as `datasets`.
 export const benchmark = {
-  datasets: ['Heart Disease', 'NYC Taxi', 'Amazon Reviews'],
+  metric: 'MCC',
+  digits: 3,
+  datasets: ['Heart Disease', 'Amazon Reviews', 'NYC Taxi'],
   systems: [
-    { id: 'langgraph', name: 'LangGraph agents', short: 'LangGraph', color: '--s1' },
-    { id: 'single', name: 'Single agent (ChatGPT Advanced Data Analysis)', short: 'Single agent', color: '--s2' },
     { id: 'autogluon', name: 'AutoGluon', short: 'AutoGluon', color: '--s3' },
+    { id: 'single', name: 'Single pass (same models, no Reviewer)', short: 'Single pass', color: '--s2' },
+    { id: 'langgraph', name: 'LangGraph with the Reviewer', short: 'LangGraph', color: '--s1' },
   ],
+  compare: { from: 'single', to: 'langgraph', label: 'the single pass' },
   scenarios: {
-    clean: {
-      label: 'Clean data',
-      note: 'F1 score on each dataset as it came.',
+    n0: {
+      label: '0%',
+      note: 'Clean labels. Heart Disease and Amazon are a tie. On Taxi the single pass leads and the Reviewer scores lower.',
       values: {
-        langgraph: [88.14, 89.41, 83.27],
-        single: [88.14, 88.42, 76.75],
-        autogluon: [73.08, 89.27, 82.74],
+        autogluon: [0.635, 0.591, 0.206],
+        single: [0.646, 0.597, 0.221],
+        langgraph: [0.65, 0.597, 0.124],
       },
     },
-    messy: {
-      label: 'Broken data',
-      note: 'F1 score after flipping 15% of labels and adding 5% impossible values. This comparison covers LangGraph and the single agent.',
+    n5: {
+      label: '5%',
+      note: '5% of training labels flipped, plus 2% impossible values.',
       values: {
-        langgraph: [68.0, 83.56, 78.82],
-        single: [58.33, 81.28, 70.49],
+        autogluon: [0.629, 0.597, 0.179],
+        single: [0.654, 0.587, 0.222],
+        langgraph: [0.654, 0.587, 0.207],
+      },
+    },
+    n15: {
+      label: '15%',
+      note: '15% of training labels flipped, plus 5% impossible values.',
+      values: {
+        autogluon: [0.6, 0.568, 0.206],
+        single: [0.651, 0.549, 0.222],
+        langgraph: [0.628, 0.553, 0.208],
+      },
+    },
+    n30: {
+      label: '30%',
+      note: '30% of training labels flipped, plus 5% impossible values. On Heart Disease the score moves by about 0.1 between splits, so gaps this small are noise.',
+      values: {
+        autogluon: [0.482, 0.524, 0.16],
+        single: [0.504, 0.527, 0.222],
+        langgraph: [0.466, 0.527, 0.141],
       },
     },
   },

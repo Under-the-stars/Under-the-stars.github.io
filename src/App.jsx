@@ -5,6 +5,8 @@ import LightsOut from './components/LightsOut.jsx'
 import CarBuild from './components/CarBuild.jsx'
 import Citation from './components/Citation.jsx'
 import Benchmark from './components/Benchmark.jsx'
+import Flow from './components/Flow.jsx'
+import DataTable from './components/DataTable.jsx'
 import {
   profile,
   hero,
@@ -17,6 +19,7 @@ import {
   researchIndex,
   paper,
   project,
+  projectResult,
   pipelineSteps,
   dag,
   roles,
@@ -94,10 +97,19 @@ export default function App() {
 
         <section id="about" className="block">
           <h2>The short version</h2>
-          <div className="prose">
-            {about.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+          <div className={`about-wrap${profile.photo ? ' has-photo' : ''}`}>
+            {profile.photo && (
+              <img
+                className="portrait"
+                src={`${import.meta.env.BASE_URL}${profile.photo}`}
+                alt={profile.photoAlt}
+              />
+            )}
+            <div className="prose">
+              {about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
           <h3 className="mini">Toolkit</h3>
           <Tags items={toolkit} label="Toolkit" />
@@ -157,7 +169,7 @@ export default function App() {
             </div>
           </div>
 
-          <div id="causify" className="sub">
+          <div id="founder-age" className="sub">
             <h3>{project.question}</h3>
             <p className="intro">
               {project.summary} It runs {project.period}, remotely.
@@ -180,10 +192,13 @@ export default function App() {
             </p>
             <Pipeline steps={pipelineSteps} name="dataset" label="Dataset steps" />
 
+            <h4 className="minor">{projectResult.title}</h4>
+            <p className="intro">{projectResult.text}</p>
+
             <h4 className="minor">How we test it</h4>
             <p className="intro">
-              The team plans two methods for the analysis. They are not run
-              yet, so there are no results on this page.
+              A first regression is done. The two causal checks below come
+              next, so treat everything here as an association until they run.
             </p>
             <div className="methods">
               {methods.map((m) => (
@@ -213,25 +228,73 @@ export default function App() {
 
             <h4 className="minor">The five agents</h4>
             <p className="intro">{benchmarkProject.agentsIntro}</p>
+            <Flow
+              steps={benchmarkProject.flow}
+              caption={benchmarkProject.flowCaption}
+            />
             <Pipeline
               steps={benchmarkProject.agents}
               name="agents"
               label="Agents in order"
             />
+            <h4 className="minor">What the Reviewer checks</h4>
+            <ul className="plain-list">
+              {benchmarkProject.reviewerChecks.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+
+            <h4 className="minor">Why I redid it</h4>
+            <p className="intro">{benchmarkProject.fixNote}</p>
 
             <h4 className="minor">Head to head</h4>
             <p className="intro">{benchmarkProject.datasetsNote}</p>
             <Benchmark data={benchmark} />
+            <DataTable
+              title="Full results table"
+              note="MCC on the held-out test set, mean over seeds. Single agent and graph without a Reviewer use the same models on the same data, so they score the same."
+              head={['Dataset', 'Labels flipped', ...benchmark.systems.map((s) => s.short)]}
+              rows={benchmark.datasets.flatMap((d, i) =>
+                Object.values(benchmark.scenarios).map((sc) => [
+                  d,
+                  sc.label,
+                  ...benchmark.systems.map((s) =>
+                    sc.values[s.id][i].toFixed(benchmark.digits),
+                  ),
+                ]),
+              )}
+            />
+            <DataTable {...benchmarkProject.f1Table} />
 
             <h4 className="minor">What I found</h4>
+            <p className="intro">{benchmarkProject.findingsIntro}</p>
             <ul className="plain-list">
               {benchmarkProject.findings.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+
+            <DataTable {...benchmarkProject.heartTable} />
+            <DataTable {...benchmarkProject.leakTable} />
+            <DataTable {...benchmarkProject.naturalLeakTable} />
+
+            <h4 className="minor">{benchmarkProject.limitsTitle}</h4>
+            <ul className="plain-list">
+              {benchmarkProject.limits.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
             <Tags items={benchmarkProject.tags} label="Tools used" />
             <p className="paper-link">
               <a href={benchmarkProject.repo}>See the code on GitHub</a>
+              {' · '}
+              {benchmarkProject.blogHref ? (
+                <a href={benchmarkProject.blogHref}>Read the blog post</a>
+              ) : (
+                <span className="muted">
+                  Blog post coming soon: “{benchmarkProject.blogTitle}”
+                </span>
+              )}
             </p>
           </div>
 
