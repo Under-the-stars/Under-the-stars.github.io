@@ -405,7 +405,7 @@ export const benchmarkProject = {
   tag: 'Research with Prof. Saggese, University of Maryland, 2026',
   repo: 'https://github.com/Under-the-stars/Benchmarking-in-Agentic-Reasoning-for-Data-Science-',
   blurb:
-    'A LangGraph pipeline with a built-in reviewer, tested against a one-pass pipeline and AutoGluon, first on clean data and then on data I damaged on purpose. My early numbers made LangGraph look like the winner. When I looked closer, the test was not fair, so I rebuilt it and reran everything.',
+    'I built a LangGraph pipeline with a built-in reviewer agent and tested it against a one-pass pipeline and AutoGluon, on clean data and on data I damaged on purpose. After my first numbers looked too good, I rebuilt the test so every system gets the same data and the same split, then reran it.',
   questions: [
     'Does a multi-agent pipeline with a Reviewer give more reliable results than a single-pass pipeline and AutoGluon?',
     'Does that hold when the data is corrupted: flipped labels, impossible values, a leaked feature?',
@@ -447,77 +447,14 @@ export const benchmarkProject = {
     { id: 'writer', label: 'Report Writer' },
   ],
   flowCaption:
-    'The Reviewer can pass the work on or send it back, up to three times. Send it to the EDA Analyst to drop bad rows or a leaky column. Send it to the ML Architect to retry the model. If a retry changes nothing, the graph stops and says so instead of looping.',
-  reviewerChecks: [
-    'Impossible values, such as a negative fare or an age of -9999. The limits are written by hand for each dataset.',
-    'A leaked feature: one column that nearly gives away the answer, or a high score that collapses when it is removed.',
-    'Rows that look mislabeled. Removed only if a nested cross-validation test shows that removing them helps.',
-    'A degenerate model that says yes to almost everyone. Retried with class weights, a tuned threshold or another model.',
-  ],
-  fixNote:
-    'The first round compared systems that were not playing the same game. Each had its own split and its own models, the data damage was not seeded, the Heart Disease test set had only 61 rows, and I chose models by F1 on it. F1 gives a good score to a model that just answers yes every time. The rebuilt benchmark gives every system the same split, the same corrupted training data and the same clean test set, picks models using training data only, and averages over 10 random splits per dataset.',
-  datasetsNote:
-    'Three datasets: Heart Disease (303 patients), NYC Taxi tips (5,000 rides) and Amazon Beauty reviews (5,000 reviews). Training labels were flipped at 0, 5, 15 or 30%, with 2 to 5% impossible values added at the damaged levels. Scores are MCC on a clean test set (0 is guessing, 1 is perfect), averaged over 10 splits.',
+    'The Reviewer can pass the work on or send it back for another try, up to three times.',
   findingsIntro:
-    'In one line: the Reviewer does not make the models more accurate, but it catches broken data that the other systems pass along.',
+    'The short version: the Reviewer does not make the models more accurate, but it catches broken data that the other systems pass along.',
   findings: [
-    'Accuracy is a tie on Heart Disease and Amazon, since the gaps sit inside the split-to-split noise of about 0.1 MCC on Heart. On NYC Taxi the single pass leads, and the Reviewer costs a little there.',
-    'The Reviewer found every impossible value I planted. On clean data it never dropped a feature in 30 runs, so it did not raise false alarms.',
-    'It caught a planted leak. The single pass, the plain graph and AutoGluon all reported a perfect MCC of 1.00. The Reviewer flagged the column in 10 of 10 runs and reported the honest 0.65.',
-    'It also caught a natural leak. In NYC Taxi, payment_type gives away the tip, because cash tips are not recorded. Every other system scored about 0.91. The rebuilt Reviewer dropped the column in 10 of 10 splits and reported 0.106.',
-    'It missed a weaker one. Total fare includes the tip, and every system scored about 0.75. The Reviewer only fires when one column alone gets close to a perfect score, so it dropped nothing.',
-    'On NYC Taxi the Reviewer scores lower on MCC but higher on balanced accuracy (0.562 against 0.531), because its retry swaps in a more balanced model. That is a trade-off, not a win.',
-    'It is better at spotting bad labels than fixing them. On Amazon, about 60% of the rows it flagged were truly mislabeled, and it found about 54% of the planted ones. Removing them still never improved the score.',
-    'A small local model (llama3.2) picked the retry strategy 29 times in a test. Every time it chose the same strategy the rules would have, and the score was identical.',
-    'I did not tune the Reviewer to look good. Six versions of its settings, tested on Heart Disease, were all at or below the single pass, and every one still caught the planted leak.',
-    'My own test for removing rows fooled me at first. The detector had already seen the validation rows, so cleaning looked helpful when it was not. Running the detection inside every cross-validation fold fixed it.',
-  ],
-  f1Table: {
-    title: 'Why I switched from F1 to MCC',
-    note: 'About 80% of NYC Taxi rides are tipped, so a model that always answers “tipped” looks strong by F1. MCC gives it zero.',
-    head: ['NYC Taxi', 'F1', 'MCC'],
-    rows: [
-      ['Always answers “tipped”', '0.889', '0.000'],
-      ['Best real model', '0.895', '0.221'],
-    ],
-  },
-  heartTable: {
-    title: 'Heart Disease, by Reviewer version',
-    note: 'My first Reviewer deleted rows it thought were mislabeled, and with about 240 training rows it threw away good data. The rebuilt one removes rows only if a leak-free test shows it helps. That recovers much of the loss, but it still does not beat the single pass.',
-    head: ['Labels flipped', 'Single pass', 'First Reviewer', 'Rebuilt Reviewer'],
-    rows: [
-      ['0%', '0.646', '0.638', '0.650'],
-      ['15%', '0.651', '0.562', '0.628'],
-      ['30%', '0.504', '0.443', '0.466'],
-    ],
-  },
-  leakTable: {
-    title: 'The planted leak test',
-    note: 'A near-copy of the label was added as a feature on Heart Disease.',
-    head: ['System', 'Reported MCC'],
-    rows: [
-      ['AutoGluon', '1.000 (fooled)'],
-      ['Single pass', '1.000 (fooled)'],
-      ['Graph, no Reviewer', '1.000 (fooled)'],
-      ['Graph + Reviewer', 'About 0.65 (honest), leak flagged in 10 of 10 runs'],
-    ],
-  },
-  naturalLeakTable: {
-    title: 'Leaks that were already in the data',
-    note: 'NYC Taxi, 10 splits each. I kept the leaky column in on purpose.',
-    head: ['Leaky column', 'Other systems', 'Rebuilt Reviewer'],
-    rows: [
-      ['payment_type (cash tips are not recorded)', 'About 0.91', 'Dropped it in 10 of 10 splits, reported 0.106'],
-      ['Total fare (includes the tip)', 'About 0.75', 'Missed it, dropped it in 0 of 10 splits'],
-    ],
-  },
-  limitsTitle: 'What this does not show',
-  limits: [
-    'Each dataset used 10 random splits, and Amazon and Taxi were 5,000-row samples, so small differences are not reliable.',
-    'The main table uses AutoGluon’s medium preset, set to optimize MCC. A smaller check with its best-quality preset did not change the picture.',
-    'The language model was one small local model, llama3.2.',
-    'The planted leak is easy to spot, both natural leaks come from one dataset, and the Reviewer missed the weaker one.',
-    'The impossible-value limits are written by hand for each dataset.',
+    'On accuracy it is mostly a tie. The gaps are inside the noise on two datasets, and the single pass is ahead on NYC Taxi.',
+    'It catches problems the others miss, such as impossible values and a leaked column that makes other systems report a near-perfect score.',
+    'It is better at spotting bad labels than fixing them. Removing the rows it flagged did not improve the score.',
+    'It is not perfect. It missed a weaker leak, and the limits it uses for impossible values are written by hand.',
   ],
   tags: [
     'LangGraph',
