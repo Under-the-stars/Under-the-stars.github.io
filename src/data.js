@@ -48,7 +48,7 @@ export const toolkit = [
 
 export const toolkitNote = 'Plus a healthy distrust of any output nobody validated.'
 
-export const certifications = ['Microsoft PL-300', 'Microsoft DP-700']
+export const certifications = ['Microsoft DP-700']
 
 // Add a role title or dates to any job by adding `role` or `when`.
 export const experience = {
