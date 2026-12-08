@@ -29,7 +29,7 @@ export const hero = {
 export const about = [
   'I have an MS in Data Science from the University of Maryland, College Park, which I finished in May 2026. Before that I did a BTech in Electronics Engineering, with a minor in AI and machine learning, at Mumbai University, graduating in 2024.',
   'Right now I’m doing research with Prof. Saggese’s team at the University of Maryland. One project asks whether a founder’s age really changes a startup’s chances, or whether other things travel with age and explain it. The other tests whether a reviewer agent makes AI systems for data science more reliable when the data is broken.',
-  'What I enjoy most is messy problems: tangled data, a question that is harder than it looks, and the slow work of figuring out what is actually true. I like building AI agents, and I like checking them even more. Away from the screen it’s anime and Formula 1, plus a plan to build a powerful race car one day and to own my dream car, a 1970 Mustang Mach 1.',
+  'What I enjoy most is messy problems: tangled data, a question that is harder than it looks, and the slow work of figuring out what is actually true. I like building AI agents, and I like checking them even more.',
 ]
 
 export const toolkit = [
