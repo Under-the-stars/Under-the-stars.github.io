@@ -370,11 +370,23 @@ export const fun = {
     title: 'Anime',
     text: 'I watch a lot of it. Anime taught me that every hard problem is a boss fight, every boss fight comes with a training arc, and nothing important gets solved in the first episode. I debug the same way.',
     favorites: [], // e.g. ['Show one', 'Show two']
+    // Put your own picture in the `public` folder (for example public/anime.jpg), then set
+    // image: 'anime.jpg'. While this is empty, no picture is shown.
+    image: 'anime.jpg',
+    imageAlt: 'Goku in his strongest form, holding a ball of energy, with the quote: Keep training and get stronger. I’ll always be one step ahead of you, though!',
   },
   f1: {
     title: 'Formula 1',
     text: 'Huge fan. It’s engineering, data, and strategy at 300 km/h, with a call from the pit wall that looks like genius or a disaster depending on the final lap. Think you have the reflexes? Five lights, then nothing, then go.',
     favorites: [], // e.g. ['Team', 'Driver']
+    quotesTitle: 'Two Ayrton Senna quotes I keep coming back to',
+    quotes: [
+      'By being a racing driver you are under risk all the time. By being a racing driver means you are racing with other people. And if you no longer go for a gap that exists, you are no longer a racing driver because we are competing, we are competing to win.',
+      'Being second is to be the first of the ones who lose.',
+    ],
+    quoteBy: 'Ayrton Senna',
+    quoteNote:
+      'To me this is not about being full of yourself. It is about believing in yourself and never choosing to give up, no matter what. It does not matter who supports you and who doesn’t. What matters is that you keep your faith in yourself and keep the fire to chase your dreams and goals.',
   },
   cars: {
     title: 'Cars',
