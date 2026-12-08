@@ -370,10 +370,17 @@ export const fun = {
     title: 'Anime',
     text: 'I watch a lot of it. Anime taught me that every hard problem is a boss fight, every boss fight comes with a training arc, and nothing important gets solved in the first episode. I debug the same way.',
     favorites: [], // e.g. ['Show one', 'Show two']
-    // Put your own picture in the `public` folder (for example public/anime.jpg), then set
-    // image: 'anime.jpg'. While this is empty, no picture is shown.
-    image: 'anime.jpg',
-    imageAlt: 'Goku in his strongest form, holding a ball of energy, with the quote: Keep training and get stronger. I’ll always be one step ahead of you, though!',
+    // Pictures sit beside the text, top to bottom. Files live in the `public` folder.
+    images: [
+      {
+        src: 'anime.jpg',
+        alt: 'Goku in his strongest form, holding a ball of energy, with the quote: Keep training and get stronger. I’ll always be one step ahead of you, though!',
+      },
+      {
+        src: 'anime2.jpg',
+        alt: 'Asta from Black Clover with the words: My magic is never giving up. Surpass your limits right here, right now.',
+      },
+    ],
   },
   f1: {
     title: 'Formula 1',

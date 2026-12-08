@@ -315,13 +315,16 @@ export default function App() {
               <h3>{fun.anime.title}</h3>
               <p>{fun.anime.text}</p>
               <Tags items={fun.anime.favorites} label="Favorites" />
-              {fun.anime.image && (
-                <img
-                  className="fun-img"
-                  src={`${import.meta.env.BASE_URL}${fun.anime.image}`}
-                  alt={fun.anime.imageAlt}
-                />
-              )}
+              <div className="fun-imgs">
+                {fun.anime.images.map((im) => (
+                  <img
+                    key={im.src}
+                    className="fun-img"
+                    src={`${import.meta.env.BASE_URL}${im.src}`}
+                    alt={im.alt}
+                  />
+                ))}
+              </div>
             </article>
 
             <article className="fun-block">
