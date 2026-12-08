@@ -8,7 +8,7 @@ export const profile = {
   degree: 'MS in Data Science, University of Maryland',
   // Put your photo in the `public` folder (for example public/photo.jpg), then set
   // photo: 'photo.jpg'. While this is empty the page shows no photo.
-  photo: '',
+  photo: 'photo.jpg',
   photoAlt: 'Shobha Gupta',
   email,
   links: {
