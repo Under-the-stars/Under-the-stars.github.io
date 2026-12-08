@@ -331,7 +331,15 @@ export default function App() {
               <h3>{fun.f1.title}</h3>
               <p>{fun.f1.text}</p>
               <Tags items={fun.f1.favorites} label="Favorites" />
-              <LightsOut />
+              <LightsOut>
+                {fun.f1.image && (
+                  <img
+                    className="lights-img"
+                    src={`${import.meta.env.BASE_URL}${fun.f1.image}`}
+                    alt={fun.f1.imageAlt}
+                  />
+                )}
+              </LightsOut>
               <div className="senna">
                 <h4>{fun.f1.quotesTitle}</h4>
                 {fun.f1.quotes.map((q) => (

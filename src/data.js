@@ -386,6 +386,8 @@ export const fun = {
     title: 'Formula 1',
     text: 'Huge fan. It’s engineering, data, and strategy at 300 km/h, with a call from the pit wall that looks like genius or a disaster depending on the final lap. Think you have the reflexes? Five lights, then nothing, then go.',
     favorites: [], // e.g. ['Team', 'Driver']
+    image: 'f1.jpg',
+    imageAlt: 'Ayrton Senna’s yellow, green and blue helmet in the sun',
     quotesTitle: 'Two Ayrton Senna quotes I keep coming back to',
     quotes: [
       'By being a racing driver you are under risk all the time. By being a racing driver means you are racing with other people. And if you no longer go for a gap that exists, you are no longer a racing driver because we are competing, we are competing to win.',

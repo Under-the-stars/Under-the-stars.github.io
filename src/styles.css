@@ -1432,3 +1432,12 @@ main,
     width: auto;
   }
 }
+
+.lights-img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 1.25rem auto 0;
+  border-radius: 8px;
+}
