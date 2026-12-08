@@ -315,6 +315,11 @@ export default function App() {
               <h3>{fun.anime.title}</h3>
               <p>{fun.anime.text}</p>
               <Tags items={fun.anime.favorites} label="Favorites" />
+              <img
+                className="anime-wide"
+                src={`${import.meta.env.BASE_URL}${fun.anime.wideImage.src}`}
+                alt={fun.anime.wideImage.alt}
+              />
               <div className="fun-imgs">
                 {fun.anime.images.map((im) => (
                   <img
@@ -355,6 +360,13 @@ export default function App() {
             <article className="fun-block">
               <h3>{fun.cars.title}</h3>
               <p>{fun.cars.text}</p>
+              {fun.cars.image && (
+                <img
+                  className="car-img"
+                  src={`${import.meta.env.BASE_URL}${fun.cars.image}`}
+                  alt={fun.cars.imageAlt}
+                />
+              )}
               <CarBuild stages={carBuild} />
             </article>
           </div>

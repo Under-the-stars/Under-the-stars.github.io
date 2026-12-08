@@ -376,11 +376,12 @@ export const fun = {
         src: 'anime.jpg',
         alt: 'Goku in his strongest form, holding a ball of energy, with the quote: Keep training and get stronger. I’ll always be one step ahead of you, though!',
       },
-      {
-        src: 'anime2.jpg',
-        alt: 'Asta from Black Clover with the words: My magic is never giving up. Surpass your limits right here, right now.',
-      },
     ],
+    // This one sits under the text, in the left column.
+    wideImage: {
+      src: 'anime2.jpg',
+      alt: 'Asta from Black Clover with the words: My magic is never giving up. Surpass your limits right here, right now.',
+    },
   },
   f1: {
     title: 'Formula 1',
@@ -400,6 +401,8 @@ export const fun = {
   cars: {
     title: 'Cars',
     text: 'I love cars. One day I want to build a powerful race car myself, and to own my dream car, a 1970 Mustang Mach 1. Right now the ambition is a few steps ahead of the toolbox, which is a perfectly good place to start.',
+    image: 'mach1.jpg',
+    imageAlt: 'A black 1970 Ford Mustang Mach 1 with chrome wheels',
   },
 }
 
