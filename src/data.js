@@ -67,7 +67,7 @@ export const experience = {
     {
       org: 'University of Maryland research team',
       role: 'Researcher, advised by Prof. Giacinto Paolo Saggese',
-      when: 'Feb 2026 to present',
+      when: 'Aug 2026 to present',
       quip: 'Two projects: who notices broken data, and whether founder age drives startup success.',
       points: [
         'Benchmarked a reviewer agent for data science pipelines, then rebuilt the whole evaluation after finding my first comparison was not fair.',
@@ -139,7 +139,7 @@ export const project = {
   question: 'Does founder age drive startup success?',
   summary:
     'A causal inference study with Prof. Saggese and the research team at the University of Maryland. I designed the causal diagram and built the founder-level dataset the team analyzes.',
-  period: 'Feb 2026 to present',
+  period: 'Aug 2026 to present',
   place: 'Remote',
   tags: [
     'Causal inference',
