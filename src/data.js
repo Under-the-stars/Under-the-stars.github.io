@@ -29,7 +29,7 @@ export const hero = {
 export const about = [
   'I have an MS in Data Science from the University of Maryland, College Park, which I finished in May 2026. Before that I did a BTech in Electronics Engineering, with a minor in AI and machine learning, at Mumbai University, graduating in 2024.',
   'Right now I’m doing research with Prof. Saggese’s team at the University of Maryland. One project asks whether a founder’s age really changes a startup’s chances, or whether other things travel with age and explain it. The other tests whether a reviewer agent makes AI systems for data science more reliable when the data is broken.',
-  'What I enjoy most is messy problems: tangled data, a question that is harder than it looks, and the slow work of figuring out what is actually true. I like building AI agents, and I like checking them even more. Away from the screen it’s anime, Formula 1, and the plan to build a car someday.',
+  'What I enjoy most is messy problems: tangled data, a question that is harder than it looks, and the slow work of figuring out what is actually true. I like building AI agents, and I like checking them even more. Away from the screen it’s anime and Formula 1, plus a plan to build a powerful race car one day and to own my dream car, a 1970 Mustang Mach 1.',
 ]
 
 export const toolkit = [
@@ -370,15 +370,27 @@ export const fun = {
     title: 'Anime',
     text: 'I watch a lot of it. Anime taught me that every hard problem is a boss fight, every boss fight comes with a training arc, and nothing important gets solved in the first episode. I debug the same way.',
     favorites: [], // e.g. ['Show one', 'Show two']
+    // Put your own picture in the `public` folder (for example public/anime.jpg), then set
+    // image: 'anime.jpg'. While this is empty, no picture is shown.
+    image: '',
+    imageAlt: '',
   },
   f1: {
     title: 'Formula 1',
     text: 'Huge fan. It’s engineering, data, and strategy at 300 km/h, with a call from the pit wall that looks like genius or a disaster depending on the final lap. Think you have the reflexes? Five lights, then nothing, then go.',
     favorites: [], // e.g. ['Team', 'Driver']
+    quotesTitle: 'Two Ayrton Senna quotes I keep coming back to',
+    quotes: [
+      'By being a racing driver you are under risk all the time. By being a racing driver means you are racing with other people. And if you no longer go for a gap that exists, you are no longer a racing driver because we are competing, we are competing to win.',
+      'Being second is to be the first of the ones who lose.',
+    ],
+    quoteBy: 'Ayrton Senna',
+    quoteNote:
+      'To me this is not about being full of yourself. It is about believing in yourself and never choosing to give up, no matter what. It does not matter who supports you and who doesn’t. What matters is that you keep your faith in yourself and keep the fire to chase your dreams and goals.',
   },
   cars: {
     title: 'Cars',
-    text: 'I love cars, and one day I want to build one myself. Right now the ambition is a few steps ahead of the toolbox, which is a perfectly good place to start.',
+    text: 'I love cars. One day I want to build a powerful race car myself, and to own my dream car, a 1970 Mustang Mach 1. Right now the ambition is a few steps ahead of the toolbox, which is a perfectly good place to start.',
   },
 }
 
@@ -390,6 +402,7 @@ export const carBuild = [
   { label: 'Sketch the first design', done: false },
   { label: 'Find a garage and some questionable tools', done: false },
   { label: 'Build the thing', done: false },
+  { label: 'Own a 1970 Mustang Mach 1', done: false },
 ]
 
 // Research projects from GitHub. Numbers come from the project README.

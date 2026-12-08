@@ -315,6 +315,13 @@ export default function App() {
               <h3>{fun.anime.title}</h3>
               <p>{fun.anime.text}</p>
               <Tags items={fun.anime.favorites} label="Favorites" />
+              {fun.anime.image && (
+                <img
+                  className="fun-img"
+                  src={`${import.meta.env.BASE_URL}${fun.anime.image}`}
+                  alt={fun.anime.imageAlt}
+                />
+              )}
             </article>
 
             <article className="fun-block">
@@ -322,6 +329,16 @@ export default function App() {
               <p>{fun.f1.text}</p>
               <Tags items={fun.f1.favorites} label="Favorites" />
               <LightsOut />
+              <div className="senna">
+                <h4>{fun.f1.quotesTitle}</h4>
+                {fun.f1.quotes.map((q) => (
+                  <blockquote key={q}>
+                    <p>“{q}”</p>
+                    <cite>{fun.f1.quoteBy}</cite>
+                  </blockquote>
+                ))}
+                <p className="senna-note">{fun.f1.quoteNote}</p>
+              </div>
             </article>
 
             <article className="fun-block">

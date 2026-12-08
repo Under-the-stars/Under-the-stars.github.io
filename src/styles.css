@@ -1376,3 +1376,52 @@ main,
     gap: 2rem;
   }
 }
+
+/* Senna quotes */
+.fun-block > .senna {
+  grid-column: 1;
+  margin: 1.5rem 0 0;
+}
+@media (max-width: 759px) {
+  .fun-block > .senna {
+    grid-column: auto;
+  }
+}
+.senna h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+.senna blockquote {
+  margin: 0 0 1rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--s1, #2f4fdd);
+}
+.senna blockquote p {
+  margin: 0 0 0.35rem;
+  font-style: italic;
+}
+.senna cite {
+  font-size: 0.85rem;
+  font-style: normal;
+  opacity: 0.7;
+}
+.senna-note {
+  margin: 0.5rem 0 0;
+}
+
+.fun-block > .fun-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+@media (min-width: 760px) {
+  .fun-block > .fun-img {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin-top: 0;
+    justify-self: center;
+    max-height: 360px;
+    width: auto;
+  }
+}
