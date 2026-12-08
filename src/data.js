@@ -23,13 +23,13 @@ export const hero = {
   subline:
     'Mine retry before they complain, which is more than I can say for most of us.',
   intro:
-    'Junior AI Engineer at Momenttext, researcher on Prof. Saggese’s team at the University of Maryland, and owner of an MS in Data Science from UMD.',
+    'MS in Data Science from the University of Maryland, currently researching causal inference and AI agents with Prof. Saggese’s team.',
 }
 
 export const about = [
-  'I’m a Junior AI Engineer at Momenttext, where I built a seven-agent LangGraph pipeline that turns messy, multilingual meeting transcripts into clean, structured reports. It cut manual documentation effort by 80 to 90%. Every step is checked against a strict schema, so bad outputs get sent back instead of sneaking through. Silent failures are my mortal enemy.',
-  'Before that, I wrangled 5M+ real estate records at Square Yards, built forecasting models and dashboards at Gxpress, and taught as a TA at the University of Maryland while earning my MS in Data Science. I also fine-tuned an image model on jewelry prompts, which got published at IEEE CONIT 2024, because apparently I like making computers do fancy things.',
-  'I’m most useful when the problem is messy, the data is worse, and someone asks, “Can we automate this?”',
+  'I have an MS in Data Science from the University of Maryland, College Park, which I finished in May 2026. Before that I did a BTech in Electronics Engineering, with a minor in AI and machine learning, at Mumbai University, graduating in 2024.',
+  'Right now I’m doing research with Prof. Saggese’s team at the University of Maryland. One project asks whether a founder’s age really changes a startup’s chances, or whether other things travel with age and explain it. The other tests whether a reviewer agent makes AI systems for data science more reliable when the data is broken.',
+  'What I enjoy most is messy problems: tangled data, a question that is harder than it looks, and the slow work of figuring out what is actually true. I like building AI agents, and I like checking them even more. Away from the screen it’s anime, Formula 1, and the plan to build a car someday.',
 ]
 
 export const toolkit = [
