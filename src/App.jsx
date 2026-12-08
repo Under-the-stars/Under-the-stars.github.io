@@ -194,11 +194,22 @@ export default function App() {
 
             <h4 className="minor">{projectResult.title}</h4>
             <p className="intro">{projectResult.text}</p>
+            <DataTable {...projectResult.table} />
+            <p className="intro">{projectResult.robustness}</p>
+            <h5 className="minor">What could still be wrong</h5>
+            <ul className="plain-list">
+              {projectResult.limits.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+            <p className="muted small">
+              {projectResult.next} {projectResult.asOf}.
+            </p>
 
             <h4 className="minor">How we test it</h4>
             <p className="intro">
-              A first regression is done. The two causal checks below come
-              next, so treat everything here as an association until they run.
+              The regression is done. The two causal checks below come next,
+              so treat everything here as an association until they run.
             </p>
             <div className="methods">
               {methods.map((m) => (

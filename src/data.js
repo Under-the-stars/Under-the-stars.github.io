@@ -156,7 +156,59 @@ export const project = {
 
 export const projectResult = {
   title: 'Where the analysis stands',
-  text: 'The dataset now covers about 2,050 founders. Among the 943 analyzed so far with known outcomes, the odds of success rise about 1.5 times per decade of age below 40 (95% confidence interval 1.11 to 2.04). That is an association, not yet a causal effect. The matching and sensitivity checks come next, and a paper is in preparation.',
+  asOf: 'Updated December 2026',
+  text: 'The dataset now holds about 2,050 founder records, and 1,577 of them have an estimated age at founding. Of those, 943 belong to companies with a known outcome (acquired or public versus shut down), and that is the sample the models use. Everything below is an association, not a causal effect.',
+  table: {
+    title: 'What each hypothesis shows so far',
+    note: 'Odds ratios (OR) above 1 mean higher odds of success. Intervals in brackets are 95% confidence intervals.',
+    head: ['Question', 'What we see', 'Verdict'],
+    rows: [
+      [
+        'Does age matter?',
+        'Success rises from 52% (24 and under) to 71% (35 to 39). Below 40, odds are about 1.5 times higher per extra decade (1.11 to 2.04).',
+        'Positive, moderate',
+      ],
+      [
+        'Is it an inverted U?',
+        'The age-squared term is not significant (p = 0.13) and the turning point is unstable. Only 33 founders are 40 or older.',
+        'Not supported',
+      ],
+      [
+        'Does an Ivy League school help?',
+        'Success is 53% for Ivy founders and 57% for others. Adjusted OR 0.84 (0.57 to 1.24).',
+        'No benefit seen',
+      ],
+      [
+        'Do master’s or PhD degrees help?',
+        'Master’s OR 1.30 (0.92 to 1.85), doctoral OR 0.87 (0.52 to 1.45), both against a bachelor’s.',
+        'No clear effect',
+      ],
+      [
+        'Does the definition of success matter?',
+        'Age is significant for “exit vs shut down” and for survival, but not for the other three definitions. Ivy and degrees are null in all five.',
+        'Partly',
+      ],
+      [
+        'Does relevant experience help?',
+        'Only 52 founders have a known prior job and outcome.',
+        'Too little data',
+      ],
+      [
+        'Does the age mix in a team help?',
+        'Across 303 teams, a 10+ year spread succeeded 65% of the time against 59% and 52%. Only 17 teams have that spread.',
+        'Too little data',
+      ],
+    ],
+  },
+  robustness:
+    'The age result is weaker than in an earlier run on 600 founders (about 2.4 times per decade then, about 1.5 now). Part of the reason is that the new batch has more ages inferred from graduation years, which are less certain. Dropping low-confidence ages or manually found ages leaves the effect positive but borderline. Restricting to US founders gives 1.48 (p = 0.04). A Bayesian version agrees in direction, though its sampler logged some divergences, so I treat it as a rough check.',
+  limits: [
+    'Unmeasured founder ability could explain any of these patterns.',
+    'Dropping companies that are still active could bias the age result if younger founders are more often still active.',
+    'Age is estimated from graduation years, not a verified birthdate.',
+    'The profile scrape kept only two schools per person, so higher degrees are undercounted.',
+  ],
+  next: 'Next: re-scrape full education and work histories so the degree and experience questions can be tested, then run the matching and sensitivity checks.',
 }
 
 // Steps of the data pipeline. Numbers come from the project writeup.
@@ -295,8 +347,8 @@ export const roles = {
 export const methods = [
   {
     title: 'Regression on founder age',
-    status: 'First pass done',
-    text: 'Models the odds of startup success as founder age changes. It shows an association, and it is where the numbers above come from.',
+    status: 'Done',
+    text: 'Models the odds of startup success as founder age changes, with controls for industry, founding period and region. It shows an association, and it is where the numbers above come from. A Bayesian version and propensity-weighted checks for the Ivy and degree questions agree in direction.',
   },
   {
     title: 'Propensity score matching',
