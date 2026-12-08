@@ -381,7 +381,6 @@ export default function App() {
           <a href={profile.links.linkedin}>LinkedIn</a>
           <a href={profile.links.github}>GitHub</a>
         </p>
-        <p className="muted small">{profile.degree}</p>
       </footer>
     </>
   )

@@ -1460,7 +1460,9 @@ main,
   display: block;
   width: 100%;
   max-width: 400px;
-  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 40%;
   margin-top: 1.25rem;
   border-radius: 8px;
 }

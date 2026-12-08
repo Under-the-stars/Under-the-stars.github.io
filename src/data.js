@@ -379,7 +379,7 @@ export const fun = {
     ],
     // This one sits under the text, in the left column.
     wideImage: {
-      src: 'anime2.jpg',
+      src: 'anime-wide.jpg',
       alt: 'Asta from Black Clover with the words: My magic is never giving up. Surpass your limits right here, right now.',
     },
   },
