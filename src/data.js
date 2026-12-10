@@ -427,6 +427,16 @@ export const researchIndex = [
 
 export const benchmarkProject = {
   title: 'Does a reviewer agent make data science AI more reliable?',
+  tag: 'Course project, DATA605, University of Maryland, Spring 2026',
+  repo: 'https://github.com/Under-the-stars/Benchmarking-in-Agentic-Reasoning-for-Data-Science-',
+  blurb:
+    'A LangGraph pipeline with a built-in reviewer, tested against a one-pass pipeline and AutoGluon, first on clean data and then on data I damaged on purpose. My early numbers made LangGraph look like the winner. When I looked closer, the test was not fair, so I rebuilt it and reran everything.',
+  questions: [
+    'Does a multi-agent pipeline with a Reviewer produce more reliable results than a single-pass pipeline and AutoGluon?',
+    'Does that hold when the data is corrupted: flipped labels, impossible values, a leaked feature?',
+  ],
+  agentsIntro:
+    'Five agents pass the work along, and the fourth one is allowed to say no. Rules route the graph. The LLM only writes the plan note and the summary. Click through them.',
   tag: 'Research with Prof. Saggese, University of Maryland, 2026',
   repo: 'https://github.com/Under-the-stars/Benchmarking-in-Agentic-Reasoning-for-Data-Science-',
   blurb:
@@ -451,11 +461,13 @@ export const benchmarkProject = {
     {
       id: 'architect',
       title: 'ML Architect',
+      text: 'Trains the candidate models and picks the best one by cross-validated MCC on training data only.',
       text: 'Trains three standard models, picks the best one by cross-validated MCC on training data only, and scores it on the held-out test set.',
     },
     {
       id: 'reviewer',
       title: 'Quality Reviewer',
+      text: 'The one who says no. The fixed version drops impossible values, flags a leaked feature (one feature that separates the classes almost perfectly, or a score that collapses when it is removed), and flags rows that look mislabeled. It removes those rows only if a nested cross-validation test shows that removing them helps. If the model is degenerate, it retries with class weights, a tuned threshold, or another model.',
       text: 'The one who says no. It drops impossible values, flags a leaked feature, flags rows that look mislabeled, and retries when the model just says yes to everyone. It can send the work back up to three times.',
     },
     {
@@ -464,6 +476,71 @@ export const benchmarkProject = {
       text: 'Records the plan, what was fixed, the metrics and the full log.',
     },
   ],
+  fixNote:
+    'The first round compared systems that were not playing the same game. Each had its own train and test split and its own models. The damage I added to the data was not seeded, so it could not be repeated. The heart disease test set had only 61 rows, and I chose models by F1 on it. F1 gives a good score to a model that just answers yes every time. The rebuilt benchmark gives every system the same split, features and candidate models, picks models using training data only, and applies seeded damage to training data only.',
+  datasetsNote:
+    'Three datasets: Heart Disease (303 rows, 10 seeds), NYC Taxi (5,000 rows, 3 seeds), and Amazon Beauty Reviews (5,000 rows, 3 seeds). Label noise is 0, 5, 15 or 30%, plus injected impossible values. The score is MCC on a held-out test set (0 is chance, 1 is perfect), averaged over seeds. An always-positive model scores MCC 0 everywhere.',
+  findingsIntro: 'In one line: the Reviewer does not make the models more accurate, but it does catch broken data that the other systems pass along.',
+  findings: [
+    'Accuracy is a draw. On Heart Disease and Amazon, LangGraph, the single agent and AutoGluon sit inside each other’s spread, and on Taxi the simple models beat AutoGluon.',
+    'Impossible values never got through. The Reviewer found every one I planted, on all three datasets.',
+    'It spotted a planted leak. I added a near-copy of the label as a feature. The single agent and the graph without a Reviewer both reported a perfect MCC of 1.000. Both Reviewers reported the honest 0.65, and the fixed one flagged the feature in 10 of 10 runs.',
+    'It missed a leak that was already in the data. In NYC Taxi, payment_type gives away the tip. Keeping it moved every system from MCC 0.21 to 0.91, and nothing caught it.',
+    'On Taxi the Reviewer scores lower on MCC but higher on balanced accuracy (0.569 vs 0.527 on clean data), because its retry swaps in a more balanced model. That is a trade-off, not a clear loss.',
+    'Spotting bad labels is not the same as fixing them. The Reviewer flagged suspicious rows, but its safety test never showed that removing them helped, so none were removed.',
+  ],
+  flow: [
+    { id: 'planner', label: 'Planner' },
+    { id: 'eda', label: 'EDA Analyst' },
+    { id: 'architect', label: 'ML Architect' },
+    { id: 'reviewer', label: 'Quality Reviewer' },
+    { id: 'writer', label: 'Report Writer' },
+  ],
+  flowCaption:
+    'The Reviewer can pass the work on or send it back, up to three times. Send it to the EDA Analyst to drop bad rows or a leaky column. Send it to the ML Architect to retry the model. If a retry changes nothing, the graph stops and says so instead of looping.',
+  reviewerChecks: [
+    'Impossible values, such as a negative fare or an age of -9999. The limits are written by hand for each dataset.',
+    'A leaked feature: one column that nearly gives away the answer, or a high score that collapses when it is removed.',
+    'Rows that look mislabeled. Removed only if a nested cross-validation test shows that removing them helps.',
+    'A degenerate model that says yes to almost everyone. Retried with class weights, a tuned threshold or another model.',
+  ],
+  f1Table: {
+    title: 'Why I switched from F1 to MCC',
+    note: 'About 80% of NYC Taxi rides are tipped, so a model that always answers “tipped” looks strong by F1. MCC gives it zero.',
+    head: ['NYC Taxi', 'F1', 'MCC'],
+    rows: [
+      ['Always answers “tipped”', '0.889', '0.000'],
+      ['Best real model', '0.894', '0.202'],
+    ],
+  },
+  detectionTable: {
+    title: 'Can the Reviewer find the damage?',
+    note: 'The damaged rows are recorded, so the Reviewer can be scored like a detector. Precision is how many flagged rows were truly damaged. Recall is how many damaged rows it found.',
+    head: ['Dataset', 'Impossible values', 'Flipped labels, fixed Reviewer', 'Flipped labels, first Reviewer'],
+    rows: [
+      ['Heart Disease', 'All found', 'Precision 0.41, recall 0.52', 'Precision 0.50, recall 0.30'],
+      ['Amazon Reviews', 'All found', 'Precision 0.60, recall 0.54', 'None found'],
+      ['NYC Taxi', 'All found', 'Precision 0.40, recall 0.29', 'None found'],
+    ],
+  },
+  leakTable: {
+    title: 'The planted leak test',
+    note: 'A near-copy of the label was added as a feature on Heart Disease.',
+    head: ['System', 'Reported MCC'],
+    rows: [
+      ['Single agent', '1.000 (fooled)'],
+      ['Graph, no Reviewer', '1.000 (fooled)'],
+      ['Graph + old Reviewer', 'About 0.65 (honest)'],
+      ['Graph + fixed Reviewer', 'About 0.65 (honest), leak flagged in 10 of 10 runs'],
+    ],
+  },
+  limitsTitle: 'What this does not show',
+  limits: [
+    'The single agent is a stand-in for a one-pass assistant. I did not run ChatGPT.',
+    'Taxi and Amazon use 3 seeds and 5,000 rows, so small differences are not reliable. On Heart Disease the spread is about 0.1 MCC.',
+    'The leak test uses an injected feature that is easy to spot by design.',
+    'The impossible-value bounds are written by hand per dataset, and the fixed Reviewer was tuned on Heart Disease seeds only.',
+    'The check for removing mislabeled rows never passed its safety test, so no labels were removed. They were only flagged.',
   flow: [
     { id: 'planner', label: 'Planner' },
     { id: 'eda', label: 'EDA Analyst' },
@@ -491,6 +568,10 @@ export const benchmarkProject = {
   ],
   // Paste the published blog URL between the quotes. While it is empty the page shows "coming soon".
   blogHref: '',
+}
+
+// MCC on the held-out test set, mean over seeds, in the same order as `datasets`.
+// Source: the benchmark README, results table.
   blogTitle: 'We Broke Our Data on Purpose. Here’s Who Noticed.',
 }
 
@@ -500,6 +581,19 @@ export const benchmark = {
   digits: 3,
   datasets: ['Heart Disease', 'Amazon Reviews', 'NYC Taxi'],
   systems: [
+    { id: 'none', name: 'No Reviewer (single agent, same models)', short: 'No Reviewer', color: '--s2' },
+    { id: 'old', name: 'Graph with the first Reviewer', short: 'Old Reviewer', color: '--s3' },
+    { id: 'fixed', name: 'Graph with the fixed Reviewer', short: 'Fixed Reviewer', color: '--s1' },
+  ],
+  compare: { from: 'none', to: 'fixed', label: 'no Reviewer' },
+  scenarios: {
+    n0: {
+      label: '0%',
+      note: 'Clean labels. The fixed Reviewer matches no Reviewer on Heart Disease and Amazon, and scores lower on Taxi.',
+      values: {
+        none: [0.646, 0.587, 0.202],
+        old: [0.638, 0.587, 0.172],
+        fixed: [0.65, 0.587, 0.129],
     { id: 'autogluon', name: 'AutoGluon', short: 'AutoGluon', color: '--s3' },
     { id: 'single', name: 'Single pass (same models, no Reviewer)', short: 'Single pass', color: '--s2' },
     { id: 'langgraph', name: 'LangGraph with the Reviewer', short: 'LangGraph', color: '--s1' },
@@ -517,6 +611,11 @@ export const benchmark = {
     },
     n5: {
       label: '5%',
+      note: '5% of training labels flipped, plus impossible values.',
+      values: {
+        none: [0.654, 0.574, 0.206],
+        old: [0.632, 0.577, 0.156],
+        fixed: [0.654, 0.577, 0.156],
       note: '5% of training labels flipped, plus 2% impossible values.',
       values: {
         autogluon: [0.629, 0.597, 0.179],
@@ -526,6 +625,11 @@ export const benchmark = {
     },
     n15: {
       label: '15%',
+      note: '15% of training labels flipped, plus impossible values.',
+      values: {
+        none: [0.651, 0.545, 0.206],
+        old: [0.562, 0.553, 0.157],
+        fixed: [0.628, 0.553, 0.157],
       note: '15% of training labels flipped, plus 5% impossible values.',
       values: {
         autogluon: [0.6, 0.568, 0.206],
@@ -535,6 +639,11 @@ export const benchmark = {
     },
     n30: {
       label: '30%',
+      note: '30% of training labels flipped, plus impossible values. On Heart Disease the spread across seeds is about 0.1, so gaps at 0 to 15% noise are within the noise.',
+      values: {
+        none: [0.504, 0.532, 0.206],
+        old: [0.443, 0.532, 0.13],
+        fixed: [0.466, 0.532, 0.13],
       note: '30% of training labels flipped, plus 5% impossible values. On Heart Disease the score moves by about 0.1 between splits, so gaps this small are noise.',
       values: {
         autogluon: [0.482, 0.524, 0.16],

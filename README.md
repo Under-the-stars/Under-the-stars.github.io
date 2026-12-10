@@ -21,7 +21,7 @@ Almost everything you see lives in `src/data.js`:
 - `hero`, `about`, `toolkit`, `certifications`: the top of the page.
 - `experience`: your jobs. Add a `role` or `when` to any entry to show a title or dates.
 - `paper`: the published paper and its citation.
-- `project`, `projectResult`, `pipelineSteps`, `methods`: the founder-age study.
+
 - `benchmarkProject` and `benchmark`: the agent benchmark, its five agents, and the MCC scores behind the chart.
 - `forecastingProject`: the Transformer forecasting project.
 - `dag`: the causal diagram. The nodes there are illustrative. Replace them with the team's final diagram, then set `illustrative` to `false` to remove the draft note.
