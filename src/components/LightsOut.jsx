@@ -7,7 +7,7 @@ function verdict(ms) {
   return 'Wet weather reflexes. Go again.'
 }
 
-export default function LightsOut() {
+export default function LightsOut({ children }) {
   const [phase, setPhase] = useState('idle') // idle, lights, go, result, early
   const [lit, setLit] = useState(0)
   const [ms, setMs] = useState(null)
@@ -96,6 +96,7 @@ export default function LightsOut() {
         {label}
       </button>
       {best !== null && <p className="muted small">Your best: {best} ms</p>}
+      {children}
     </div>
   )
 }

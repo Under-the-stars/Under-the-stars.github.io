@@ -19,6 +19,7 @@ import {
   researchIndex,
   paper,
   project,
+  projectResult,
   pipelineSteps,
   dag,
   roles,
@@ -96,10 +97,19 @@ export default function App() {
 
         <section id="about" className="block">
           <h2>The short version</h2>
-          <div className="prose">
-            {about.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+          <div className={`about-wrap${profile.photo ? ' has-photo' : ''}`}>
+            {profile.photo && (
+              <img
+                className="portrait"
+                src={`${import.meta.env.BASE_URL}${profile.photo}`}
+                alt={profile.photoAlt}
+              />
+            )}
+            <div className="prose">
+              {about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
           <h3 className="mini">Toolkit</h3>
           <Tags items={toolkit} label="Toolkit" />
@@ -159,7 +169,7 @@ export default function App() {
             </div>
           </div>
 
-          <div id="causify" className="sub">
+          <div id="founder-age" className="sub">
             <h3>{project.question}</h3>
             <p className="intro">
               {project.summary} It runs {project.period}, remotely.
@@ -182,10 +192,24 @@ export default function App() {
             </p>
             <Pipeline steps={pipelineSteps} name="dataset" label="Dataset steps" />
 
+            <h4 className="minor">{projectResult.title}</h4>
+            <p className="intro">{projectResult.text}</p>
+            <DataTable {...projectResult.table} />
+            <p className="intro">{projectResult.robustness}</p>
+            <h5 className="minor">What could still be wrong</h5>
+            <ul className="plain-list">
+              {projectResult.limits.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+            <p className="muted small">
+              {projectResult.next} {projectResult.asOf}.
+            </p>
+
             <h4 className="minor">How we test it</h4>
             <p className="intro">
-              The team plans two methods for the analysis. They are not run
-              yet, so there are no results on this page.
+              The regression is done. The two causal checks below come next,
+              so treat everything here as an association until they run.
             </p>
             <div className="methods">
               {methods.map((m) => (
@@ -251,7 +275,7 @@ export default function App() {
                 ]),
               )}
             />
-            <DataTable {...benchmarkProject.f1Table} />
+
 
             <h4 className="minor">What I found</h4>
             <p className="intro">{benchmarkProject.findingsIntro}</p>
@@ -261,15 +285,7 @@ export default function App() {
               ))}
             </ul>
 
-            <DataTable {...benchmarkProject.detectionTable} />
-            <DataTable {...benchmarkProject.leakTable} />
 
-            <h4 className="minor">{benchmarkProject.limitsTitle}</h4>
-            <ul className="plain-list">
-              {benchmarkProject.limits.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
             <Tags items={benchmarkProject.tags} label="Tools used" />
             <p className="paper-link">
               <a href={benchmarkProject.repo}>See the code on GitHub</a>
@@ -277,7 +293,7 @@ export default function App() {
               {benchmarkProject.blogHref ? (
                 <a href={benchmarkProject.blogHref}>Read the blog post</a>
               ) : (
-                <span className="muted">Blog post coming soon</span>
+
               )}
             </p>
           </div>
@@ -308,18 +324,58 @@ export default function App() {
               <h3>{fun.anime.title}</h3>
               <p>{fun.anime.text}</p>
               <Tags items={fun.anime.favorites} label="Favorites" />
+              <img
+                className="anime-wide"
+                src={`${import.meta.env.BASE_URL}${fun.anime.wideImage.src}`}
+                alt={fun.anime.wideImage.alt}
+              />
+              <div className="fun-imgs">
+                {fun.anime.images.map((im) => (
+                  <img
+                    key={im.src}
+                    className="fun-img"
+                    src={`${import.meta.env.BASE_URL}${im.src}`}
+                    alt={im.alt}
+                  />
+                ))}
+              </div>
             </article>
 
             <article className="fun-block">
               <h3>{fun.f1.title}</h3>
               <p>{fun.f1.text}</p>
               <Tags items={fun.f1.favorites} label="Favorites" />
-              <LightsOut />
+              <LightsOut>
+                {fun.f1.image && (
+                  <img
+                    className="lights-img"
+                    src={`${import.meta.env.BASE_URL}${fun.f1.image}`}
+                    alt={fun.f1.imageAlt}
+                  />
+                )}
+              </LightsOut>
+              <div className="senna">
+                <h4>{fun.f1.quotesTitle}</h4>
+                {fun.f1.quotes.map((q) => (
+                  <blockquote key={q}>
+                    <p>“{q}”</p>
+                    <cite>{fun.f1.quoteBy}</cite>
+                  </blockquote>
+                ))}
+                <p className="senna-note">{fun.f1.quoteNote}</p>
+              </div>
             </article>
 
             <article className="fun-block">
               <h3>{fun.cars.title}</h3>
               <p>{fun.cars.text}</p>
+              {fun.cars.image && (
+                <img
+                  className="car-img"
+                  src={`${import.meta.env.BASE_URL}${fun.cars.image}`}
+                  alt={fun.cars.imageAlt}
+                />
+              )}
               <CarBuild stages={carBuild} />
             </article>
           </div>
@@ -334,7 +390,6 @@ export default function App() {
           <a href={profile.links.linkedin}>LinkedIn</a>
           <a href={profile.links.github}>GitHub</a>
         </p>
-        <p className="muted small">{profile.degree}</p>
       </footer>
     </>
   )

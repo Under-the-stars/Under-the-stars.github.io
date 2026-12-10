@@ -1,6 +1,6 @@
 # Portfolio site
 
-A personal site built with Vite and React. It has an intro, experience, research (a published paper and the Causify study, with a clickable causal diagram and a step-by-step data pipeline), and an "Off the clock" section with an F1 reaction game and a car build log.
+A personal site built with Vite and React. It has an intro, experience, research (a published paper and the founder-age study, with a clickable causal diagram and a step-by-step data pipeline), and an "Off the clock" section with an F1 reaction game and a car build log.
 
 ## Run it on your computer
 
@@ -17,11 +17,11 @@ Open the address it prints (usually http://localhost:5173).
 
 Almost everything you see lives in `src/data.js`:
 
-- `profile`: your name, email, and links.
+- `profile`: your name, email, links, and photo. Drop the image in the `public` folder and set `photo: 'photo.jpg'`.
 - `hero`, `about`, `toolkit`, `certifications`: the top of the page.
 - `experience`: your jobs. Add a `role` or `when` to any entry to show a title or dates.
 - `paper`: the published paper and its citation.
-- `project`, `pipelineSteps`, `methods`: the Causify study.
+
 - `benchmarkProject` and `benchmark`: the agent benchmark, its five agents, and the MCC scores behind the chart.
 - `forecastingProject`: the Transformer forecasting project.
 - `dag`: the causal diagram. The nodes there are illustrative. Replace them with the team's final diagram, then set `illustrative` to `false` to remove the draft note.
