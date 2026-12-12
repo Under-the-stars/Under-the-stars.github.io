@@ -10,6 +10,7 @@ import Flow from './components/Flow.jsx'
 import DataTable from './components/DataTable.jsx'
 import {
   profile,
+  writing,
   hero,
   about,
   toolkit,
@@ -64,6 +65,7 @@ function Tags({ items, label }) {
 
 const DOTS = [
   { id: 'top', label: 'Intro' },
+  { id: 'writing', label: 'Writing' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'research', label: 'Research' },
@@ -131,11 +133,20 @@ export default function App() {
           {profile.name}
         </a>
         <nav aria-label="Sections">
+          <a href="#writing">Writing</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#research">Research</a>
           <a href="#fun">Off the clock</a>
           <a href="#contact">Contact</a>
+          <a
+            className="nav-resume"
+            href={`${import.meta.env.BASE_URL}${profile.resume}`}
+            target="_blank"
+            rel="noopener"
+          >
+            Resume
+          </a>
         </nav>
       </header>
 
@@ -155,6 +166,27 @@ export default function App() {
               Skip to the fun part
             </a>
           </p>
+        </section>
+
+        <section id="writing" className="block">
+          <h2>{writing.title}</h2>
+          <p className="intro">{writing.intro}</p>
+          <div className="writing-grid">
+            {writing.items.map((w) => (
+              <article key={w.kind} className="writing-card">
+                <p className="writing-kind">{w.kind}</p>
+                <h3>{w.title}</h3>
+                <p>{w.blurb}</p>
+                {w.href ? (
+                  <a className="btn primary" href={w.href} target="_blank" rel="noopener">
+                    {w.cta}
+                  </a>
+                ) : (
+                  <span className="soon">Coming soon</span>
+                )}
+              </article>
+            ))}
+          </div>
         </section>
 
         <section id="about" className="block">
@@ -208,14 +240,16 @@ export default function App() {
         </section>
 
         <section id="research" className="block">
-          <h2>Research, with citations</h2>
-          <ul className="research-index" aria-label="Jump to a project">
-            {researchIndex.map((r) => (
-              <li key={r.href}>
-                <a href={r.href}>{r.label}</a>
-              </li>
-            ))}
-          </ul>
+          <div className="slide-head">
+            <h2>Research, with citations</h2>
+            <ul className="research-index" aria-label="Jump to a project">
+              {researchIndex.map((r) => (
+                <li key={r.href}>
+                  <a href={r.href}>{r.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div id="paper" className="sub first">
             <h3>{paper.heading}</h3>
@@ -369,8 +403,10 @@ export default function App() {
         </section>
 
         <section id="fun" className="block">
-          <h2>{fun.heading}</h2>
-          <p className="intro">{fun.intro}</p>
+          <div className="slide-head">
+            <h2>{fun.heading}</h2>
+            <p className="intro">{fun.intro}</p>
+          </div>
 
           <div className="fun-grid">
             <article className="fun-block">
@@ -442,6 +478,9 @@ export default function App() {
           <a href={profile.links.email}>{profile.email}</a>
           <a href={profile.links.linkedin}>LinkedIn</a>
           <a href={profile.links.github}>GitHub</a>
+          <a href={`${import.meta.env.BASE_URL}${profile.resume}`} target="_blank" rel="noopener">
+            Resume (PDF)
+          </a>
         </p>
       </footer>
     </>

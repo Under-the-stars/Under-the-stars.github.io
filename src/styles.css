@@ -1474,7 +1474,9 @@ html {
 }
 
 .hero,
+#writing,
 #about,
+.slide-head,
 #experience,
 #research,
 #fun,
@@ -1487,6 +1489,8 @@ html {
 
 .hero,
 #about,
+#writing,
+.slide-head,
 .sub,
 .site-footer {
   min-height: calc(100svh - var(--hh));
@@ -1587,4 +1591,75 @@ html {
   .dots {
     display: none;
   }
+}
+
+.slide-head .intro {
+  margin-bottom: 0;
+}
+
+.slide-head .research-index {
+  margin-top: 1.5rem;
+}
+
+/* Writing */
+
+.writing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+.writing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--panel);
+  border: var(--bw) solid var(--edge);
+  border-radius: var(--radius);
+}
+
+.writing-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.writing-card p {
+  margin: 0;
+}
+
+.writing-card .btn,
+.writing-card .soon {
+  margin-top: auto;
+}
+
+.writing-kind {
+  font-family: var(--label);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.soon {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--pill);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-header nav a.nav-resume {
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  color: var(--ink);
+}
+
+.site-header nav a.nav-resume:hover {
+  border-color: var(--ink);
+  text-decoration: none;
 }

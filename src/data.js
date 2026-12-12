@@ -10,12 +10,39 @@ export const profile = {
   // photo: 'photo.jpg'. While this is empty the page shows no photo.
   photo: 'photo.jpg',
   photoAlt: 'Shobha Gupta',
+  // Resume PDF in the `public` folder. Replace the file to update it.
+  resume: 'Shobha_Gupta_Resume.pdf',
   email,
   links: {
     github: 'https://github.com/Under-the-stars',
     linkedin: 'https://www.linkedin.com/in/shobha-gupta-572396268/',
     email: `mailto:${email}`,
   },
+}
+
+// Blog and preprint links. Paste each URL into `href` when it is published.
+// While `href` is empty the card shows "Coming soon".
+export const writing = {
+  title: 'Writing',
+  intro: 'Where the benchmark work is written up in full.',
+  items: [
+    {
+      kind: 'Blog post',
+      title: 'We Broke Our Data on Purpose. Here’s Who Noticed.',
+      blurb:
+        'A plain-language walk through the benchmark: what we broke, which systems noticed, and what a reviewer agent can and cannot do.',
+      href: '',
+      cta: 'Read the post',
+    },
+    {
+      kind: 'ArXiv preprint',
+      title: 'Preprint on benchmarking agentic reasoning for data science',
+      blurb:
+        'The full study, with the methods, the corrected fair-test design and all the numbers.',
+      href: '',
+      cta: 'Read the preprint',
+    },
+  ],
 }
 
 export const hero = {
@@ -490,7 +517,7 @@ export const benchmarkProject = {
     'Docker',
   ],
   // Paste the published blog URL between the quotes. While it is empty the page shows "coming soon".
-  blogHref: '',
+  blogHref: writing.items[0].href,
   blogTitle: 'We Broke Our Data on Purpose. Here’s Who Noticed.',
 }
 
