@@ -248,15 +248,6 @@ export default function App() {
               name="agents"
               label="Agents in order"
             />
-            <h4 className="minor">What the Reviewer checks</h4>
-            <ul className="plain-list">
-              {benchmarkProject.reviewerChecks.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-
-            <h4 className="minor">Why I redid it</h4>
-            <p className="intro">{benchmarkProject.fixNote}</p>
 
             <h4 className="minor">Head to head</h4>
             <p className="intro">{benchmarkProject.datasetsNote}</p>
@@ -276,7 +267,6 @@ export default function App() {
               )}
             />
 
-
             <h4 className="minor">What I found</h4>
             <p className="intro">{benchmarkProject.findingsIntro}</p>
             <ul className="plain-list">
@@ -285,7 +275,6 @@ export default function App() {
               ))}
             </ul>
 
-
             <Tags items={benchmarkProject.tags} label="Tools used" />
             <p className="paper-link">
               <a href={benchmarkProject.repo}>See the code on GitHub</a>
@@ -293,7 +282,9 @@ export default function App() {
               {benchmarkProject.blogHref ? (
                 <a href={benchmarkProject.blogHref}>Read the blog post</a>
               ) : (
-
+                <span className="muted">
+                  Blog post coming soon: “{benchmarkProject.blogTitle}”
+                </span>
               )}
             </p>
           </div>

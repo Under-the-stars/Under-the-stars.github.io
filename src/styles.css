@@ -4,27 +4,27 @@
    color-blind and contrast validator in both light and dark.
 ------------------------------------------------------------------- */
 
-/* Graph paper look. Follows the system light or dark setting. */
+/* Dark slate look. Subtle gradient, no grid. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --paper: #f2f5f3;
-  --panel: #f2f5f3;
-  --grid: #dce4df;
-  --ink: #18262b;
-  --muted: #53656b;
-  --line: #b9c6c0;
-  --edge: #b9c6c0;
+  --paper: #0e1318;
+  --panel: #141b22;
+  --grid: #1c272b;
+  --ink: #e7edf2;
+  --muted: #9aa8b3;
+  --line: #2b3742;
+  --edge: #2b3742;
 
-  --treatment: #2d4ade;
-  --outcome: #e39b0b;
-  --confounder: #2f7a55;
-  --mediator: #8a3a66;
-  --red: #d7261e;
+  --treatment: #7c93ff;
+  --outcome: #f2b53a;
+  --confounder: #5bc28d;
+  --mediator: #d889b7;
+  --red: #ff4a40;
 
-  --s1: #2d4ade;
-  --s2: #e39b0b;
-  --s3: #8a3a66;
+  --s1: #5f7bf5;
+  --s2: #bf8700;
+  --s3: #c4609c;
 
   --accent: var(--ink);
   --on-accent: var(--paper);
@@ -63,36 +63,12 @@
   --hero-max: 19ch;
   --hero-lh: 1.1;
   --bg-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  --bg-size: 32px 32px;
+    radial-gradient(ellipse 90% 60% at 50% -10%, #1a2633 0%, rgba(26, 38, 51, 0) 70%),
+    linear-gradient(180deg, #0e1318 0%, #0b1015 100%);
+  --bg-size: 100% 100%;
   --hero-bg: none;
   --hero-bg-opacity: 0;
   --hero-mask: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-
-    --paper: #12191c;
-    --panel: #12191c;
-    --grid: #1c272b;
-    --ink: #e6eeea;
-    --muted: #9db0b6;
-    --line: #36474d;
-    --edge: #36474d;
-
-    --treatment: #7c93ff;
-    --outcome: #f2b53a;
-    --confounder: #5bc28d;
-    --mediator: #d889b7;
-    --red: #ff4a40;
-
-    --s1: #5f7bf5;
-    --s2: #bf8700;
-    --s3: #c4609c;
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -114,6 +90,8 @@ body {
   background-color: var(--paper);
   background-image: var(--bg-image);
   background-size: var(--bg-size);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--body);
   font-size: 1.0625rem;
