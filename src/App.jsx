@@ -173,7 +173,7 @@ export default function App() {
           <p className="intro">{writing.intro}</p>
           <div className="writing-grid">
             {writing.items.map((w) => (
-              <article key={w.kind} className="writing-card">
+              <article key={w.title} className="writing-card">
                 <p className="writing-kind">{w.kind}</p>
                 <h3>{w.title}</h3>
                 <p>{w.blurb}</p>
@@ -319,6 +319,15 @@ export default function App() {
               ))}
             </div>
             <Tags items={project.tags} label="Research skills and tools" />
+            <p className="paper-link">
+              <a href={project.repo}>See the code on GitHub</a>
+              {' · '}
+              {project.preprintHref ? (
+                <a href={project.preprintHref}>Read the preprint</a>
+              ) : (
+                <span className="muted">Preprint coming soon</span>
+              )}
+            </p>
           </div>
 
           <div id="benchmark" className="sub">
@@ -381,6 +390,12 @@ export default function App() {
                 <span className="muted">
                   Blog post coming soon: “{benchmarkProject.blogTitle}”
                 </span>
+              )}
+              {' · '}
+              {benchmarkProject.preprintHref ? (
+                <a href={benchmarkProject.preprintHref}>Read the preprint</a>
+              ) : (
+                <span className="muted">Preprint coming soon</span>
               )}
             </p>
           </div>

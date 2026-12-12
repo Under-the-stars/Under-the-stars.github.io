@@ -24,10 +24,10 @@ export const profile = {
 // While `href` is empty the card shows "Coming soon".
 export const writing = {
   title: 'Writing',
-  intro: 'Where the benchmark work is written up in full.',
+  intro: 'Where the research is written up in full.',
   items: [
     {
-      kind: 'Blog post',
+      kind: 'Blog post · Agent benchmark',
       title: 'We Broke Our Data on Purpose. Here’s Who Noticed.',
       blurb:
         'A plain-language walk through the benchmark: what we broke, which systems noticed, and what a reviewer agent can and cannot do.',
@@ -35,10 +35,18 @@ export const writing = {
       cta: 'Read the post',
     },
     {
-      kind: 'ArXiv preprint',
+      kind: 'ArXiv preprint · Agent benchmark',
       title: 'Preprint on benchmarking agentic reasoning for data science',
       blurb:
         'The full study, with the methods, the corrected fair-test design and all the numbers.',
+      href: '',
+      cta: 'Read the preprint',
+    },
+    {
+      kind: 'ArXiv preprint · Founder age study',
+      title: 'Preprint on founder age and startup success',
+      blurb:
+        'The causal analysis of whether founder age drives startup success, with the dataset, the methods and the results.',
       href: '',
       cta: 'Read the preprint',
     },
@@ -168,6 +176,9 @@ export const project = {
     'A causal inference study with Prof. Saggese and the research team at the University of Maryland. I designed the causal diagram and built the founder-level dataset the team analyzes.',
   period: 'Aug 2026 to present',
   place: 'Remote',
+  repo: 'https://github.com/Under-the-stars/umd_classes/tree/UmdTask542_Causal_Analysis_of_Age_and_Startup_Success/research/Causal_Analysis_of_Age_and_Startup_Success',
+  // The preprint link is set in the `writing` block at the top of this file.
+  preprintHref: writing.items[2].href,
   tags: [
     'Causal inference',
     'DAGs',
@@ -455,7 +466,7 @@ export const researchIndex = [
 export const benchmarkProject = {
   title: 'Does a reviewer agent make data science AI more reliable?',
   tag: 'Research with Prof. Saggese, University of Maryland, 2026',
-  repo: 'https://github.com/Under-the-stars/Benchmarking-in-Agentic-Reasoning-for-Data-Science-',
+  repo: 'https://github.com/gpsaggese/gpsaggese.github.io/tree/master/multi-agent-ds-benchmark',
   blurb:
     'I built a LangGraph pipeline with a built-in reviewer agent and tested it against a one-pass pipeline and AutoGluon, on clean data and on data I damaged on purpose. After my first numbers looked too good, I rebuilt the test so every system gets the same data and the same split, then reran it.',
   questions: [
@@ -518,6 +529,7 @@ export const benchmarkProject = {
   ],
   // Paste the published blog URL between the quotes. While it is empty the page shows "coming soon".
   blogHref: writing.items[0].href,
+  preprintHref: writing.items[1].href,
   blogTitle: 'We Broke Our Data on Purpose. Here’s Who Noticed.',
 }
 
