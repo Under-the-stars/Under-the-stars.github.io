@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Dag from './components/Dag.jsx'
 import Pipeline from './components/Pipeline.jsx'
 import RetryDemo from './components/RetryDemo.jsx'
@@ -61,9 +62,70 @@ function Tags({ items, label }) {
   )
 }
 
+const DOTS = [
+  { id: 'top', label: 'Intro' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'research', label: 'Research' },
+  { id: 'fun', label: 'Off the clock' },
+  { id: 'contact', label: 'Contact' },
+]
+
+function SideDots() {
+  const [active, setActive] = useState('top')
+
+  useEffect(() => {
+    const header = document.querySelector('.site-header')
+    const setHeight = () => {
+      if (header) {
+        document.documentElement.style.setProperty('--hh', `${header.offsetHeight}px`)
+      }
+    }
+    setHeight()
+    window.addEventListener('resize', setHeight)
+
+    const targets = DOTS.map((d) =>
+      d.id === 'top' ? document.querySelector('.hero') : document.getElementById(d.id),
+    )
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const i = targets.indexOf(e.target)
+            if (i >= 0) setActive(DOTS[i].id)
+          }
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    targets.forEach((t) => t && io.observe(t))
+    return () => {
+      window.removeEventListener('resize', setHeight)
+      io.disconnect()
+    }
+  }, [])
+
+  return (
+    <nav className="dots" aria-label="Jump to section">
+      {DOTS.map((d) => (
+        <a
+          key={d.id}
+          href={`#${d.id}`}
+          className={active === d.id ? 'active' : ''}
+          aria-label={d.label}
+          aria-current={active === d.id ? 'true' : undefined}
+        >
+          <span>{d.label}</span>
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 export default function App() {
   return (
     <>
+      <SideDots />
       <header className="site-header">
         <a className="brand" href="#top">
           {profile.name}

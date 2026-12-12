@@ -4,17 +4,17 @@
    color-blind and contrast validator in both light and dark.
 ------------------------------------------------------------------- */
 
-/* Dark slate look. Subtle gradient, no grid. */
+/* Dark look. Flat background, no grid. */
 :root {
   color-scheme: dark;
 
-  --paper: #0e1318;
-  --panel: #141b22;
+  --paper: #12191c;
+  --panel: #12191c;
   --grid: #1c272b;
-  --ink: #e7edf2;
-  --muted: #9aa8b3;
-  --line: #2b3742;
-  --edge: #2b3742;
+  --ink: #e6eeea;
+  --muted: #9db0b6;
+  --line: #36474d;
+  --edge: #36474d;
 
   --treatment: #7c93ff;
   --outcome: #f2b53a;
@@ -62,10 +62,8 @@
   --hero-size: clamp(2.3rem, 6.6vw, 4.6rem);
   --hero-max: 19ch;
   --hero-lh: 1.1;
-  --bg-image:
-    radial-gradient(ellipse 90% 60% at 50% -10%, #1a2633 0%, rgba(26, 38, 51, 0) 70%),
-    linear-gradient(180deg, #0e1318 0%, #0b1015 100%);
-  --bg-size: 100% 100%;
+  --bg-image: none;
+  --bg-size: auto;
   --hero-bg: none;
   --hero-bg-opacity: 0;
   --hero-mask: none;
@@ -90,8 +88,6 @@ body {
   background-color: var(--paper);
   background-image: var(--bg-image);
   background-size: var(--bg-size);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--body);
   font-size: 1.0625rem;
@@ -1447,5 +1443,148 @@ main,
 @media (min-width: 760px) {
   .fun-block > .anime-wide {
     grid-column: 1;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Slideshow scrolling. Each section fills the screen and the page
+   snaps to it. Sections taller than the screen still scroll freely.
+   To make it looser, change `mandatory` to `proximity`, or delete the scroll-snap-type line.
+------------------------------------------------------------------- */
+
+:root {
+  --hh: 4.5rem;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--hh);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  margin: 0;
+  padding: 0 max(1rem, calc((100% - 62rem) / 2));
+  min-height: var(--hh);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero,
+#about,
+#experience,
+#research,
+#fun,
+.sub,
+.fun-block,
+.site-footer {
+  scroll-snap-align: start;
+  scroll-margin-top: 0;
+}
+
+.hero,
+#about,
+.sub,
+.site-footer {
+  min-height: calc(100svh - var(--hh));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.block,
+.sub,
+.fun-block,
+.site-footer {
+  border-top: 0;
+}
+
+.sub,
+.sub.first {
+  margin-top: 0;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+#experience {
+  min-height: calc(100svh - var(--hh));
+}
+
+.fun-block {
+  min-height: calc(100svh - var(--hh));
+  align-content: center;
+  padding-block: 2.5rem;
+}
+
+.hero {
+  padding-block: 2rem;
+}
+
+.block {
+  padding-block: 2.5rem;
+}
+
+/* Side dots */
+
+.dots {
+  position: fixed;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.dots a {
+  position: relative;
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  background: transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.dots a:hover,
+.dots a:focus-visible {
+  border-color: var(--ink);
+}
+
+.dots a.active {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.dots a span {
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.dots a:hover span,
+.dots a:focus-visible span {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .dots {
+    display: none;
   }
 }
