@@ -514,11 +514,34 @@ export const benchmarkProject = {
   findingsIntro:
     'The short version: the Reviewer does not make the models more accurate, but it catches broken data that the other systems pass along.',
   findings: [
-    'On accuracy it is mostly a tie. The gaps are inside the noise on two datasets, and the single pass is ahead on NYC Taxi.',
+    'On accuracy it is mostly a tie. On Heart Disease and Amazon Reviews the gaps are inside the noise.',
+    'On NYC Taxi the Reviewer scored lower on clean data. After the first round of results I looked into why, found a flaw in its own model check, and fixed it. Details below.',
     'It catches problems the others miss, such as impossible values and a leaked column that makes other systems report a near-perfect score.',
     'It is better at spotting bad labels than fixing them. Removing the rows it flagged did not improve the score.',
     'It is not perfect. It missed a weaker leak, and the limits it uses for impossible values are written by hand.',
   ],
+  fixTitle: 'What I got wrong, and how I fixed it',
+  fixText: [
+    'The Reviewer scored 0.124 on clean NYC Taxi data, against 0.221 for the single pass. It was lower on all 10 splits. I first assumed the data checks were at fault. They were not. On clean data they flagged nothing and removed nothing.',
+    'The problem was a separate check on the model itself. It looked at test-set scores and decided the Taxi model was “degenerate”, because that model is close to always guessing the majority answer. The Reviewer then sent the work back for retries and kept the last attempt without checking whether it was better. The retries were worse, and the final report used them.',
+    'The fix has two parts. The model check now uses cross-validated scores from the training set only. A retry now replaces the first model only if it is clearly better. I fixed this design before running anything new, then tested it on 10 fresh splits of each dataset that the design had never seen.',
+  ],
+  fixTable: {
+    title: 'Fixed Reviewer vs the original Reviewer (MCC)',
+    note: 'Tested on 10 fresh splits per dataset.',
+    head: ['Dataset', 'Change in MCC'],
+    rows: [
+      ['NYC Taxi', '+0.049 (95% interval 0.031 to 0.071)'],
+      ['Heart Disease', 'No change (+0.0003)'],
+      ['Amazon Reviews', 'No change (0.000)'],
+    ],
+  },
+  fixAfter:
+    'So the fix recovers the loss on Taxi and does no harm on the other two.',
+  fixLimitsLead: 'Some honest limits.',
+  fixLimits:
+    'The new splits come from the same samples of data, so this is not a test on new datasets. On Taxi and Amazon the fix mostly works by keeping the first model, not by choosing better ones. The Taxi model is close to always-positive, so Taxi tells me little about how the Reviewer handles noisy labels. After the fix the Reviewer is still about 0.005 MCC behind the single pass on Taxi and Amazon, and I don’t yet know why.',
+  preprintSoon: 'Preprint in preparation (with Prof. Saggese)',
   tags: [
     'LangGraph',
     'Ollama',

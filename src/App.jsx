@@ -359,7 +359,7 @@ export default function App() {
             <Benchmark data={benchmark} />
             <DataTable
               title="Full results table"
-              note="MCC on the held-out test set, mean over seeds. Single agent and graph without a Reviewer use the same models on the same data, so they score the same."
+              note="MCC on the held-out test set, mean over seeds 0 to 9. This is the original Reviewer. The fix is described below and was tested on different splits. Single agent and graph without a Reviewer use the same models on the same data, so they score the same."
               head={['Dataset', 'Labels flipped', ...benchmark.systems.map((s) => s.short)]}
               rows={benchmark.datasets.flatMap((d, i) =>
                 Object.values(benchmark.scenarios).map((sc) => [
@@ -380,6 +380,19 @@ export default function App() {
               ))}
             </ul>
 
+            <h4 className="minor">{benchmarkProject.fixTitle}</h4>
+            {benchmarkProject.fixText.map((t) => (
+              <p className="intro" key={t}>
+                {t}
+              </p>
+            ))}
+            <DataTable {...benchmarkProject.fixTable} />
+            <p className="intro">{benchmarkProject.fixAfter}</p>
+            <p className="intro">
+              <strong>{benchmarkProject.fixLimitsLead}</strong>{' '}
+              {benchmarkProject.fixLimits}
+            </p>
+
             <Tags items={benchmarkProject.tags} label="Tools used" />
             <p className="paper-link">
               <a href={benchmarkProject.repo}>See the code on GitHub</a>
@@ -395,7 +408,7 @@ export default function App() {
               {benchmarkProject.preprintHref ? (
                 <a href={benchmarkProject.preprintHref}>Read the preprint</a>
               ) : (
-                <span className="muted">Preprint coming soon</span>
+                <span className="muted">{benchmarkProject.preprintSoon}</span>
               )}
             </p>
           </div>
