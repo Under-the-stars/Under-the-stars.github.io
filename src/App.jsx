@@ -290,6 +290,8 @@ export default function App() {
 
             <h4 className="minor">{projectResult.title}</h4>
             <p className="intro">{projectResult.text}</p>
+            <p className="intro">{projectResult.countNote}</p>
+            <p className="intro">{projectResult.growing}</p>
             <DataTable {...projectResult.table} />
             <p className="intro">{projectResult.robustness}</p>
             <h5 className="minor">What could still be wrong</h5>
@@ -304,8 +306,9 @@ export default function App() {
 
             <h4 className="minor">How we test it</h4>
             <p className="intro">
-              The regression is done. The two causal checks below come next,
-              so treat everything here as an association until they run.
+              The analysis is done. We estimate the effect with several
+              methods that should agree if the result is real, then check how
+              a hidden factor could change it.
             </p>
             <div className="methods">
               {methods.map((m) => (

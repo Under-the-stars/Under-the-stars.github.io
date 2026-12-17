@@ -106,7 +106,7 @@ export const experience = {
       quip: 'Two projects: who notices broken data, and whether founder age drives startup success.',
       points: [
         'Benchmarked a reviewer agent for data science pipelines, then rebuilt the whole evaluation after finding my first comparison was not fair.',
-        'Assembled a dataset of about 2,050 founders from Crunchbase, Y Combinator and LinkedIn for a causal study of age and startup success.',
+        'Assembled a dataset of 2,002 founders from Crunchbase, Y Combinator and LinkedIn for a causal study of age and startup success.',
         'Writing up both: a blog post on the benchmark, and a paper on the founder study.',
       ],
     },
@@ -195,30 +195,32 @@ export const project = {
 export const projectResult = {
   title: 'Where the analysis stands',
   asOf: 'Updated December 2026',
-  text: 'The dataset now holds about 2,050 founder records, and 1,577 of them have an estimated age at founding. Of those, 943 belong to companies with a known outcome (acquired or public versus shut down), and that is the sample the models use. Everything below is an association, not a causal effect.',
+  text: 'The dataset now holds 2,002 founders from 1,107 companies, and every one has an estimated age at founding. The main sample is the 1,060 founders whose company has a known outcome (acquired or public versus shut down), because companies that are still active have no final outcome yet. The estimates below are causal estimates under stated assumptions. Most of their confidence intervals include zero, so we read them as suggestive.',
+  countNote: 'Earlier versions of this page showed about 2,050 records. The count is now 2,002, and the shorter file is the one every estimate below uses.',
+  growing: 'We are working to grow the sample in three ways. First, we are requesting a larger export of U.S. founder records from a startup database, which would add many more founders if access is granted. Second, we are looking up LinkedIn profiles for a new batch of founders so we can estimate their ages the same way. Third, we are searching for end dates for companies whose outcome is still unknown, which moves founders from “unclear” into the main sample. A larger sample is the most direct way to tighten the confidence intervals.',
   table: {
     title: 'What each hypothesis shows so far',
-    note: 'Odds ratios (OR) above 1 mean higher odds of success. Intervals in brackets are 95% confidence intervals.',
+    note: 'Effects are changes in the chance of an exit, in percentage points. CI means 95% confidence interval.',
     head: ['Question', 'What we see', 'Verdict'],
     rows: [
       [
         'Does age matter?',
-        'Success rises from 52% (24 and under) to 71% (35 to 39). Below 40, odds are about 1.5 times higher per extra decade (1.11 to 2.04).',
-        'Positive, moderate',
+        'Founders 30 and over have about a 4 point higher chance of an exit (95% CI -5 to +12), and about 6 points in older, more settled cohorts (-2 to +16). Each extra 5 years adds about 3 points (-2 to +7).',
+        'Positive, suggestive',
       ],
       [
         'Is it an inverted U?',
-        'The age-squared term is not significant (p = 0.13) and the turning point is unstable. Only 33 founders are 40 or older.',
+        'The age-squared term is not significant (p = 0.096). Only 38 founders are 40 or older, so we make no claim about older founders.',
         'Not supported',
       ],
       [
         'Does an Ivy League school help?',
-        'Success is 53% for Ivy founders and 57% for others. Adjusted OR 0.84 (0.57 to 1.24).',
+        'Ivy founders are about 2 points lower (-12 to +7), and about 5 points lower in older cohorts (-14 to +7). No benefit seen.',
         'No benefit seen',
       ],
       [
         'Do master’s or PhD degrees help?',
-        'Master’s OR 1.30 (0.92 to 1.85), doctoral OR 0.87 (0.52 to 1.45), both against a bachelor’s.',
+        'Master’s or PhD founders are about 3 points higher (-5 to +10), and about 2 points higher in older cohorts (-7 to +10). No clear effect.',
         'No clear effect',
       ],
       [
@@ -228,25 +230,25 @@ export const projectResult = {
       ],
       [
         'Does relevant experience help?',
-        'Only 52 founders have a known prior job and outcome.',
+        'Experience is visible for 538 founders, but only 69 have a known prior job and outcome, and 8 have 3 or more years. Too little data to test yet.',
         'Too little data',
       ],
       [
         'Does the age mix in a team help?',
-        'Across 303 teams, a 10+ year spread succeeded 65% of the time against 59% and 52%. Only 17 teams have that spread.',
+        'Across 345 teams, a 10+ year spread succeeded 65% of the time, against 63% for a 0 to 2 year spread and 53% for 3 to 9 years. Only 20 teams have a 10+ year spread.',
         'Too little data',
       ],
     ],
   },
   robustness:
-    'The age result is weaker than in an earlier run on 600 founders (about 2.4 times per decade then, about 1.5 now). Part of the reason is that the new batch has more ages inferred from graduation years, which are less certain. Dropping low-confidence ages or manually found ages leaves the effect positive but borderline. Restricting to US founders gives 1.48 (p = 0.04). A Bayesian version agrees in direction, though its sampler logged some divergences, so I treat it as a rough check.',
+    'As the dataset grew from about 600 to 2,002 founders, the age estimate settled. Every method we use points the same way: older founders do somewhat better. The intervals are wide, so we call the result suggestive. A same-batch design, which compares founders from the same Y Combinator batch, gives the same direction. E-values of 1.15 to 1.46 show how strong a hidden factor would need to be to explain the result away.',
   limits: [
     'Unmeasured founder ability could explain any of these patterns.',
     'Dropping companies that are still active could bias the age result if younger founders are more often still active.',
     'Age is estimated from graduation years, not a verified birthdate.',
     'The profile scrape kept only two schools per person, so higher degrees are undercounted.',
   ],
-  next: 'Next: re-scrape full education and work histories so the degree and experience questions can be tested, then run the matching and sensitivity checks.',
+  next: 'Next: grow the dataset (above) and re-scrape full education and work histories so the degree and experience questions can be tested.',
 }
 
 // Steps of the data pipeline. Numbers come from the project writeup.
@@ -386,17 +388,32 @@ export const methods = [
   {
     title: 'Regression on founder age',
     status: 'Done',
-    text: 'Models the odds of startup success as founder age changes, with controls for industry, founding period and region. It shows an association, and it is where the numbers above come from. A Bayesian version and propensity-weighted checks for the Ivy and degree questions agree in direction.',
+    text: 'Models the odds of startup success as founder age changes, with controls for industry, founding period and region. It shows an association and is the starting point for the other methods. A Bayesian version and propensity-weighted checks for the Ivy and degree questions agree in direction.',
   },
   {
     title: 'Propensity score matching',
-    status: 'Planned',
-    text: 'Pairs up companies that look alike on the confounders we measured but differ in founder age. Comparing those pairs is a fairer test than comparing everyone.',
+    status: 'Done',
+    text: 'Pairs up companies that look alike on the confounders we measured but differ in founder age. Comparing those pairs is a fairer test than comparing everyone. Results point the same way as the other methods.',
   },
   {
     title: 'Rosenbaum bounds',
-    status: 'Planned',
+    status: 'Done',
     text: 'Matching can only account for what we measured. This check asks how strong a hidden factor would have to be to overturn the result.',
+  },
+  {
+    title: 'G-computation, IPW and AIPW',
+    status: 'Done',
+    text: 'Three ways to estimate the effect of age while adjusting for sector, batch and region.',
+  },
+  {
+    title: 'E-values and placebo tests',
+    status: 'Done',
+    text: 'How strong a hidden factor would need to be, and checks on outcomes age should not affect.',
+  },
+  {
+    title: 'Same-batch matched design',
+    status: 'Done',
+    text: 'Compares founders from the same Y Combinator batch.',
   },
 ]
 
