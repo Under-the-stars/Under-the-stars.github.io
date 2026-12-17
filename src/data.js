@@ -11,7 +11,7 @@ export const profile = {
   photo: 'photo.jpg',
   photoAlt: 'Shobha Gupta',
   // Resume PDF in the `public` folder. Replace the file to update it.
-  resume: 'Shobha_Gupta_Resume.pdf',
+  resume: 'Shobha_Gupta_CV.pdf',
   email,
   links: {
     github: 'https://github.com/Under-the-stars',
