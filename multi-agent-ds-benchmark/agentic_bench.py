@@ -296,17 +296,28 @@ class State(TypedDict, total=False):
     log: list
     plan: str
     final_report: str
+    eda_count: int          # how many times EDA has run (an attempt belongs to the EDA round it ran in)
+    selected_strategy: str  # which attempt the report used (model_check="cv" only)
 
 
 def build_graph(use_reviewer=True, llm=None, strategy_mode="rules",
                 label_rate_thresh=0.05, max_retries=3, reviewer_mode="v1",
-                label_cutoffs=(0.1, 0.2, 0.3), min_gain=0.05, min_win=0.75):
+                label_cutoffs=(0.1, 0.2, 0.3), min_gain=0.05, min_win=0.75,
+                model_check="test", cv_margin=0.02):
     """
     strategy_mode: "rules" picks the next untried strategy in order.
                    "llm" asks the LLM to pick from the untried menu (falls back to rules).
     reviewer_mode: "v1" drops rows the label detector flags (if more than label_rate_thresh).
                    "v2" tries several cutoffs and only drops rows if cross-validation shows the
                    drop helps by at least min_gain MCC. It also adds a score-jump leak check.
+    model_check:   what the reviewer does about the MODEL (the data checks are not affected).
+                   "test" (default, the original behaviour) decides "degenerate or not" from the
+                          held-out TEST metrics and reports the LAST attempt.
+                   "off"  no model check at all: the first model is reported (ablation).
+                   "cv"   decides from out-of-fold predictions on TRAIN only, and reports the
+                          best attempt by out-of-fold MCC. A retry replaces the first model only
+                          if it beats it by cv_margin MCC, so the reviewer cannot make the model
+                          worse by a cross-validated measure. Test scores are never used to decide.
     """
 
     def planner(state: State) -> State:
@@ -348,7 +359,8 @@ def build_graph(use_reviewer=True, llm=None, strategy_mode="rules",
                 drop_cols.append(c)
                 log.append(f"eda: dropped leaky feature {c}")
         return {"train": tr, "test": te, "pending": {}, "drop_cols": drop_cols,
-                "dropped_impossible": d_imp, "dropped_label": d_lab, "log": log}
+                "dropped_impossible": d_imp, "dropped_label": d_lab, "log": log,
+                "eda_count": state.get("eda_count", 0) + 1}
 
     def ml(state: State) -> State:
         target, drop_cols = state["target"], state.get("drop_cols", [])
@@ -365,7 +377,15 @@ def build_graph(use_reviewer=True, llm=None, strategy_mode="rules",
         m = score(yte, (prob >= thr).astype(int), prob)
         ptr = model.predict_proba(Xtr)[:, 1]
         mtr = score(ytr, (ptr >= thr).astype(int), ptr)
-        hist.append({"strategy": strat, "model": name, "threshold": thr, "metrics": m, "train_metrics": mtr})
+        entry = {"strategy": strat, "model": name, "threshold": thr, "metrics": m, "train_metrics": mtr,
+                 "epoch": state.get("eda_count", 0)}
+        if model_check == "cv":
+            # out-of-fold predictions on TRAIN only: the only thing the reviewer may judge a model by
+            oof = cross_val_predict(model, Xtr, ytr, cv=StratifiedKFold(3, shuffle=True, random_state=1),
+                                    method="predict_proba")[:, 1]
+            entry["cv_metrics"] = score(ytr, (oof >= thr).astype(int), oof)
+            entry.update({"model_obj": model, "feature_names": list(Xtr.columns)})
+        hist.append(entry)
         return {"metrics": m, "train_metrics": mtr, "model_obj": model, "feature_names": list(Xtr.columns), "model_name": name, "history": hist, "attempted": attempted,
                 "log": state.get("log", []) + [f"ml: {strat}/{name} thr={thr:.2f} "
                                                f"bal_acc={m['balanced_acc']:.3f} mcc={m['mcc']:.3f}"]}
@@ -434,9 +454,16 @@ def build_graph(use_reviewer=True, llm=None, strategy_mode="rules",
 
         # model checks: route back to ML with a NEW strategy, or stop
         hist = state["history"]
-        if is_degenerate(state["metrics"]):
+        if model_check == "off":
+            log.append("reviewer: model check off, data checks passed")
+            return {"review_decision": "pass", "label_checked": label_checked, "review_passes": passes,
+                    "log": log, **extra}
+        # "test": the original rule, judged on held-out test metrics.  "cv": judged on out-of-fold train metrics.
+        mkey = "cv_metrics" if model_check == "cv" else "metrics"
+        cur = hist[-1][mkey]
+        if is_degenerate(cur):
             if len(hist) >= 2 and all(
-                    abs(hist[-1]["metrics"][k] - hist[-2]["metrics"][k]) < 1e-9 for k in ("f1", "balanced_acc")):
+                    abs(hist[-1][mkey][k] - hist[-2][mkey][k]) < 1e-9 for k in ("f1", "balanced_acc")):
                 log.append("reviewer: retry changed nothing, stopping")
             else:
                 untried = [s for s in STRATS if s not in state.get("attempted", [])]
@@ -444,7 +471,7 @@ def build_graph(use_reviewer=True, llm=None, strategy_mode="rules",
                     pick = untried[0]
                     if llm is not None and strategy_mode == "llm":
                         try:
-                            ans = llm.invoke(f"Model metrics {({k: round(v, 3) for k, v in state['metrics'].items()})} "
+                            ans = llm.invoke(f"Model metrics {({k: round(v, 3) for k, v in cur.items()})} "
                                              f"look degenerate. Pick ONE strategy from {untried}. "
                                              "Reply with the strategy name only.").strip().lower()
                             pick = next((s for s in untried if s in ans), pick)
@@ -459,16 +486,35 @@ def build_graph(use_reviewer=True, llm=None, strategy_mode="rules",
         return {"review_decision": "pass", "label_checked": label_checked, "review_passes": passes, "log": log, **extra}
 
     def report(state: State) -> State:
-        m = state["metrics"]
-        txt = (f"{state['dataset']}: model={state['model_name']} bal_acc={m['balanced_acc']:.3f} "
+        chosen, log = {}, list(state.get("log", []))
+        if model_check == "cv" and state.get("history"):
+            # report the best attempt of this EDA round by out-of-fold MCC on TRAIN. A retry has to beat the
+            # first model by cv_margin to replace it. Test metrics are only carried along, never compared.
+            hist = state["history"]
+            attempts = [h for h in hist if h["epoch"] == hist[-1]["epoch"]]
+            first = attempts[0]
+            best = first
+            for h in attempts[1:]:
+                gain = h["cv_metrics"]["mcc"] - first["cv_metrics"]["mcc"]
+                if gain >= cv_margin and h["cv_metrics"]["mcc"] > best["cv_metrics"]["mcc"]:
+                    best = h
+            chosen = {"metrics": best["metrics"], "train_metrics": best["train_metrics"],
+                      "model_obj": best["model_obj"], "feature_names": best["feature_names"],
+                      "model_name": best["model"], "selected_strategy": best["strategy"]}
+            log.append("report: attempts by out-of-fold MCC " +
+                       ", ".join(f"{h['strategy']}/{h['model']}={h['cv_metrics']['mcc']:.3f}" for h in attempts) +
+                       f" -> kept {best['strategy']}/{best['model']}")
+        m = chosen.get("metrics", state["metrics"])
+        txt = (f"{state['dataset']}: model={chosen.get('model_name', state['model_name'])} "
+               f"bal_acc={m['balanced_acc']:.3f} "
                f"mcc={m['mcc']:.3f} auc={m['auc']:.3f} retries={state.get('retry_count', 0)}\n"
-               + "\n".join(state.get("log", [])))
+               + "\n".join(log))
         if llm is not None:
             try:
                 txt += "\nLLM summary: " + llm.invoke("Summarise in 3 sentences:\n" + txt).strip()
             except Exception:
                 pass
-        return {"final_report": txt}
+        return {"final_report": txt, "log": log, **chosen}
 
     g = StateGraph(State)
     for name, fn in [("planner", planner), ("eda", eda), ("ml", ml), ("reviewer", reviewer), ("report", report)]:
@@ -548,15 +594,22 @@ DEFAULT_CONDITIONS = [(0.0, 0.0), (0.05, 0.02), (0.15, 0.05), (0.30, 0.05)]  # (
 
 
 def run_experiment(datasets, seeds=range(5), conditions=DEFAULT_CONDITIONS, use_autogluon=False,
-                   llm=None, strategy_mode="rules", leak=False, out_csv="results.csv", verbose=True):
+                   llm=None, strategy_mode="rules", leak=False, out_csv="results.csv", verbose=True,
+                   graph_apps=None):
     """
     datasets: {"Heart_Disease": (df, "target"), "NYC_Taxi": (df, "tipped"), ...}
     leak=True injects a near-copy of the label as a feature (train AND test) to test leak detection.
+    graph_apps: optional {system name: compiled graph}. Default (None) runs the original three graphs,
+                so existing calls behave exactly as before.
     """
     rows = []
-    app_off = build_graph(use_reviewer=False, llm=None)
-    app_on = build_graph(use_reviewer=True, llm=llm, strategy_mode=strategy_mode)
-    app_v2 = build_graph(use_reviewer=True, llm=llm, strategy_mode=strategy_mode, reviewer_mode="fixed")
+    if graph_apps is None:
+        graph_apps = {
+            "graph_no_reviewer": build_graph(use_reviewer=False, llm=None),
+            "graph_reviewer_v1": build_graph(use_reviewer=True, llm=llm, strategy_mode=strategy_mode),
+            "graph_reviewer_fixed": build_graph(use_reviewer=True, llm=llm, strategy_mode=strategy_mode,
+                                                reviewer_mode="fixed"),
+        }
 
     def add(system, ds, seed, ln, ir, res, t0, tr_info=None, out=None):
         r = {"dataset": ds, "system": system, "seed": seed, "label_noise": ln, "imp_rate": ir,
@@ -587,13 +640,12 @@ def run_experiment(datasets, seeds=range(5), conditions=DEFAULT_CONDITIONS, use_
                     {"metrics": always_positive(test[target]), "model": "-", "strategy": "-"}, t0)
                 t0 = time.time()
                 add("single_agent", ds, seed, ln, ir, run_single_agent(tr_c, test, target), t0)
-                for name, app in [("graph_no_reviewer", app_off), ("graph_reviewer_v1", app_on),
-                                  ("graph_reviewer_fixed", app_v2)]:
+                for name, app in graph_apps.items():
                     t0 = time.time()
                     out = run_graph(app, tr_c, test, target, ds)
                     add(name, ds, seed, ln, ir,
                         {"metrics": out["metrics"], "train_metrics": out.get("train_metrics", {}), "model": out["model_name"],
-                         "strategy": out["history"][-1]["strategy"]}, t0, info, out)
+                         "strategy": out.get("selected_strategy") or out["history"][-1]["strategy"]}, t0, info, out)
                 if use_autogluon:
                     t0 = time.time()
                     add("autogluon", ds, seed, ln, ir, run_autogluon(tr_c, test, target, f"{ds}_{seed}"), t0)

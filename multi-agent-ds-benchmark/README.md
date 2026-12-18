@@ -77,3 +77,7 @@ Balanced accuracy and specificity for every row are in `results/`.
 2. Install: `pip install langgraph langchain-ollama scikit-learn pandas numpy vaderSentiment autogluon.tabular`
 3. Put the data where the scripts expect it (Heart Disease CSV, NYC Taxi parquet, Amazon Beauty CSV) and edit the paths at the top of each script.
 4. Run one script at a time, for example `python run_heart.py`. Results are written to `outputs/`.
+
+## Reviewer model check (Dec 2026)
+
+`build_graph` has a `model_check` option. `"test"` (default) is the original behaviour. `"off"` removes the model check (ablation). `"cv"` decides from out-of-fold training metrics and keeps a retry only if it beats the first model by `cv_margin` MCC. Results on 10 fresh splits per dataset (seeds 10 to 19) are in `outputs/fresh_*.csv`; the notebook `closing_the_gaps.ipynb` shows how they were produced.
