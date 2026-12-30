@@ -33,6 +33,7 @@ export const writing = {
         'A plain-language walk through the benchmark: what we broke, which systems noticed, and what a reviewer agent can and cannot do.',
       href: '',
       cta: 'Read the post',
+      soon: 'On Substack January 1, 2027',
     },
     {
       kind: 'ArXiv preprint · Agent benchmark',
@@ -41,6 +42,7 @@ export const writing = {
         'The full study, with the methods, the corrected fair-test design and all the numbers.',
       href: '',
       cta: 'Read the preprint',
+      soon: 'Publishing January 6, 2027',
     },
     {
       kind: 'ArXiv preprint · Founder age study',

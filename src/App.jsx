@@ -182,7 +182,7 @@ export default function App() {
                     {w.cta}
                   </a>
                 ) : (
-                  <span className="soon">Coming soon</span>
+                  <span className="soon">{w.soon || 'Coming soon'}</span>
                 )}
               </article>
             ))}
