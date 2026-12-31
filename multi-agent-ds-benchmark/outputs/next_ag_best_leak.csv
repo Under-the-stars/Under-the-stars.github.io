@@ -1,0 +1,11 @@
+seed,system,accuracy,balanced_acc,recall,specificity,precision,f1,mcc,auc,pr_auc
+0,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+1,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+2,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+3,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+4,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+5,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+6,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+7,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+8,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+9,autogluon_best_quality_mcc,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999999999999999
